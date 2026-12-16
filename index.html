@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="UksMzZOettiicvS0t0nbTQO3rscxeRPt-SpQRw0lrqc">
-<title>Blox Fruits - Enciclopedia Pirata</title>
 <meta name="description" content="Explora la enciclopedia de Blox Fruits: frutas, espadas, mapas, mares y razas.">
 <meta name="theme-color" content="#081522">
+<title>Blox Fruits - Enciclopedia Pirata</title>
 
 <style>
 *{box-sizing:border-box}
@@ -79,10 +78,7 @@ body{
  font-weight:bold;
  cursor:pointer;
 }
-.gate-button:disabled{
- opacity:.45;
- cursor:not-allowed;
-}
+.gate-button:disabled{opacity:.45;cursor:not-allowed}
 .gate-status{
  min-height:22px;
  margin-top:14px;
@@ -130,15 +126,8 @@ nav a{
  font-size:13px;
  font-weight:bold;
 }
-nav a:hover{
- color:#111;
- background:var(--gold);
-}
-main{
- max-width:1250px;
- padding:15px;
- margin:auto;
-}
+nav a:hover{color:#111;background:var(--gold)}
+main{max-width:1250px;padding:15px;margin:auto}
 section{
  margin:42px 0 55px;
  scroll-margin-top:85px;
@@ -279,18 +268,9 @@ footer{
  border-top:2px solid var(--gold2);
  color:#9fb0bf;
 }
-.footer-logo{
- font-size:30px;
- margin-bottom:8px;
-}
-footer strong{
- color:var(--gold);
- letter-spacing:2px;
-}
-footer p{
- font-size:12px;
- line-height:1.7;
-}
+.footer-logo{font-size:30px;margin-bottom:8px}
+footer strong{color:var(--gold);letter-spacing:2px}
+footer p{font-size:12px;line-height:1.7}
 .hidden{display:none!important}
 .music-player{
  position:fixed;
@@ -323,22 +303,10 @@ footer p{
  gap:5px;
  min-width:105px;
 }
-.music-title{
- color:var(--gold);
- font-size:12px;
- font-weight:bold;
-}
-.music-status{
- color:#a9b9c8;
- font-size:10px;
-}
-.volume-control{
- width:75px;
- accent-color:var(--gold);
-}
-.music-playing{
- animation:musicGlow 1.8s infinite alternate;
-}
+.music-title{color:var(--gold);font-size:12px;font-weight:bold}
+.music-status{color:#a9b9c8;font-size:10px}
+.volume-control{width:75px;accent-color:var(--gold)}
+.music-playing{animation:musicGlow 1.8s infinite alternate}
 @keyframes musicGlow{
  from{box-shadow:0 0 5px #f5c75e33}
  to{box-shadow:0 0 17px #f5c75ea6}
@@ -497,6 +465,7 @@ footer p{
  <p>Una aventura, tres mares y un mundo lleno de tesoros.</p>
  <p>✦ La aventura nunca termina ✦</p>
 </footer>
+
 </div>
 
 <script>
@@ -745,4 +714,5 @@ musicButton.addEventListener("click",async()=>{
   music.pause();
   musicButton.textContent = "▶";
   musicButton.setAttribute("aria-label","Reproducir música");
-  musicStatus.t
+  musicStatus.textContent = "Música pausada";
+  musicPlayer.classList.remove(
