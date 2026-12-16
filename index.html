@@ -8,7 +8,6 @@
 
 <style>
 *{box-sizing:border-box}
-
 :root{
  --gold:#f5c75e;
  --gold2:#c58b27;
@@ -17,25 +16,17 @@
  --text:#f4f1e9;
  --muted:#a9b9c8;
 }
-
 html{scroll-behavior:smooth}
 body{
- margin:0;
- color:var(--text);
- font-family:Arial,sans-serif;
+ margin:0;color:var(--text);font-family:Arial,sans-serif;
  background:
  radial-gradient(ellipse at 50% 0%,#244663 0%,transparent 48%),
  radial-gradient(ellipse at 0% 40%,#102d45 0%,transparent 40%),
  linear-gradient(180deg,#081522,#0b1725 45%,#080f19);
- min-height:100vh;
- overflow-x:hidden;
+ min-height:100vh;overflow-x:hidden;
 }
 body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:-1;
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
  opacity:.18;
  background-image:
  radial-gradient(2px 2px at 20px 30px,#fff,transparent),
@@ -43,292 +34,149 @@ body:before{
  radial-gradient(1px 1px at 180px 160px,#fff,transparent);
  background-size:220px 200px;
 }
-
 header{
- min-height:0;
- position:relative;
- padding:0;
- overflow:hidden;
- background:#081522;
- border-bottom:2px solid var(--gold2);
+ min-height:0;position:relative;padding:0;overflow:hidden;
+ background:#081522;border-bottom:2px solid var(--gold2);
 }
 .banner{
- display:block;
- width:100%;
- height:auto;
- max-height:440px;
- object-fit:cover;
- object-position:center;
+ display:block;width:100%;height:auto;max-height:440px;
+ object-fit:cover;object-position:center;
 }
-
 nav{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:8px;
- padding:13px 8px;
- background:rgba(8,20,33,.95);
+ display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+ padding:13px 8px;background:rgba(8,20,33,.95);
  border-bottom:1px solid rgba(245,199,94,.35);
- position:sticky;
- top:0;
- z-index:20;
- backdrop-filter:blur(12px);
+ position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
 }
 nav a{
- color:#e8d7a7;
- text-decoration:none;
- padding:10px 13px;
- border:1px solid rgba(197,139,39,.5);
- border-radius:7px;
- font-size:13px;
- font-weight:bold;
- transition:.25s;
+ color:#e8d7a7;text-decoration:none;padding:10px 13px;
+ border:1px solid rgba(197,139,39,.5);border-radius:7px;
+ font-size:13px;font-weight:bold;transition:.25s;
 }
 nav a:hover{
- color:#111;
- background:var(--gold);
+ color:#111;background:var(--gold);
  box-shadow:0 0 16px rgba(245,199,94,.3);
 }
-
-main{
- max-width:1250px;
- padding:15px;
- margin:auto;
-}
-
-section{
- margin:42px 0 55px;
- scroll-margin-top:85px;
-}
-
+main{max-width:1250px;padding:15px;margin:auto}
+section{margin:42px 0 55px;scroll-margin-top:85px}
 .section-heading{
- display:flex;
- align-items:center;
- gap:12px;
- margin-bottom:12px;
+ display:flex;align-items:center;gap:12px;margin-bottom:12px;
 }
 .section-icon{
- width:46px;
- height:46px;
- display:grid;
- place-items:center;
- border:1px solid var(--gold2);
- border-radius:12px;
+ width:46px;height:46px;display:grid;place-items:center;
+ border:1px solid var(--gold2);border-radius:12px;
  background:linear-gradient(145deg,#263e51,#101e2d);
- font-size:23px;
- box-shadow:0 0 18px rgba(197,139,39,.12);
+ font-size:23px;box-shadow:0 0 18px rgba(197,139,39,.12);
 }
-
 h2{
- color:var(--gold);
- font-size:25px;
- margin:0;
- letter-spacing:1px;
+ color:var(--gold);font-size:25px;margin:0;letter-spacing:1px;
 }
-
 .section-line{
- height:2px;
- background:linear-gradient(90deg,var(--gold2),transparent);
+ height:2px;background:linear-gradient(90deg,var(--gold2),transparent);
  margin:12px 0 18px;
 }
 .intro{
- color:var(--muted);
- line-height:1.6;
- font-size:14px;
- margin-bottom:18px;
+ color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:18px;
 }
-
 .search-box{
- width:100%;
- padding:13px 15px;
- margin:0 0 18px;
- border:1px solid #476078;
- border-radius:10px;
- background:#0e1d2c;
- color:white;
- outline:none;
- font-size:14px;
+ width:100%;padding:13px 15px;margin:0 0 18px;
+ border:1px solid #476078;border-radius:10px;
+ background:#0e1d2c;color:white;outline:none;font-size:14px;
 }
 .search-box:focus{
- border-color:var(--gold);
- box-shadow:0 0 12px rgba(245,199,94,.15);
+ border-color:var(--gold);box-shadow:0 0 12px rgba(245,199,94,.15);
 }
-
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
  gap:14px;
 }
 .card{
  background:linear-gradient(145deg,#1c3449,#101f30);
- border:1px solid #344c61;
- border-radius:12px;
- overflow:hidden;
+ border:1px solid #344c61;border-radius:12px;overflow:hidden;
  transition:transform .25s,border-color .25s,box-shadow .25s;
  box-shadow:0 5px 15px rgba(0,0,0,.18);
 }
 .card:hover{
- transform:translateY(-5px);
- border-color:var(--gold);
+ transform:translateY(-5px);border-color:var(--gold);
  box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 12px rgba(245,199,94,.1);
 }
 .card summary{
- cursor:pointer;
- list-style:none;
- text-align:center;
- padding:10px;
- color:#f5d98e;
- font-weight:bold;
- font-size:13px;
+ cursor:pointer;list-style:none;text-align:center;padding:10px;
+ color:#f5d98e;font-weight:bold;font-size:13px;
 }
 .card summary::-webkit-details-marker{display:none}
-
 .card img{
- width:100%;
- height:125px;
- object-fit:contain;
- padding:10px;
+ width:100%;height:125px;object-fit:contain;padding:10px;
  background:linear-gradient(180deg,#0e1c2b,#172b3d);
 }
-.card summary span{
- display:block;
- padding:8px 2px 4px;
-}
+.card summary span{display:block;padding:8px 2px 4px}
 .card[open]{border-color:var(--gold)}
-
 .info{
- padding:13px;
- border-top:1px solid #3d5265;
- color:#c6d2dc;
- font-size:13px;
- line-height:1.6;
- background:rgba(5,15,25,.35);
+ padding:13px;border-top:1px solid #3d5265;color:#c6d2dc;
+ font-size:13px;line-height:1.6;background:rgba(5,15,25,.35);
  overflow-wrap:anywhere;
 }
 .info strong{color:var(--gold)}
-
 .sea-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
  gap:18px;
 }
 .sea-card{
- position:relative;
- background:linear-gradient(145deg,#1d394f,#101e2e);
- border:1px solid var(--gold2);
- border-radius:14px;
- padding:15px;
- text-align:center;
- overflow:hidden;
- box-shadow:0 8px 22px rgba(0,0,0,.25);
- transition:.25s;
+ position:relative;background:linear-gradient(145deg,#1d394f,#101e2e);
+ border:1px solid var(--gold2);border-radius:14px;padding:15px;
+ text-align:center;overflow:hidden;
+ box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.25s;
 }
 .sea-card:hover{
- transform:translateY(-5px);
- box-shadow:0 0 22px rgba(245,199,94,.15);
+ transform:translateY(-5px);box-shadow:0 0 22px rgba(245,199,94,.15);
 }
-.sea-card h3{
- color:var(--gold);
- letter-spacing:1px;
- margin:5px 0 14px;
-}
+.sea-card h3{color:var(--gold);letter-spacing:1px;margin:5px 0 14px}
 .sea-card img{
- width:100%;
- height:auto;
- max-height:350px;
- object-fit:contain;
- border-radius:8px;
- background:#091725;
- border:1px solid #344c61;
+ width:100%;height:auto;max-height:350px;object-fit:contain;
+ border-radius:8px;background:#091725;border:1px solid #344c61;
 }
-
 .placeholder{
  background:linear-gradient(145deg,#1b3449,#101e2d);
- border:1px solid #344c61;
- border-left:3px solid var(--gold2);
- border-radius:10px;
- padding:18px;
- margin:14px 0;
- color:#c6d2dc;
- line-height:1.6;
+ border:1px solid #344c61;border-left:3px solid var(--gold2);
+ border-radius:10px;padding:18px;margin:14px 0;
+ color:#c6d2dc;line-height:1.6;
 }
 .placeholder h3{color:var(--gold)}
-
 footer{
- margin-top:60px;
- padding:35px 15px;
- text-align:center;
+ margin-top:60px;padding:35px 15px;text-align:center;
  background:linear-gradient(180deg,#101f30,#07111c);
- border-top:2px solid var(--gold2);
- color:#9fb0bf;
+ border-top:2px solid var(--gold2);color:#9fb0bf;
 }
 .footer-logo{font-size:30px;margin-bottom:8px}
-footer strong{
- color:var(--gold);
- letter-spacing:2px;
-}
+footer strong{color:var(--gold);letter-spacing:2px}
 footer p{font-size:12px;line-height:1.7}
-
 .hidden{display:none!important}
 
 /* REPRODUCTOR DE MUSICA */
 .music-player{
- position:fixed;
- right:18px;
- bottom:18px;
- z-index:100;
- display:flex;
- align-items:center;
- gap:10px;
- padding:10px 13px;
+ position:fixed;right:18px;bottom:18px;z-index:100;
+ display:flex;align-items:center;gap:10px;padding:10px 13px;
  background:linear-gradient(145deg,#1d394f,#091725);
- border:1px solid var(--gold2);
- border-radius:16px;
+ border:1px solid var(--gold2);border-radius:16px;
  box-shadow:0 5px 25px rgba(0,0,0,.55);
 }
 .music-button{
- width:43px;
- height:43px;
- border:1px solid var(--gold);
- border-radius:50%;
- background:linear-gradient(145deg,#f5c75e,#c58b27);
- color:#172333;
- font-size:19px;
- cursor:pointer;
- font-weight:bold;
+ width:43px;height:43px;border:1px solid var(--gold);
+ border-radius:50%;background:linear-gradient(145deg,#f5c75e,#c58b27);
+ color:#172333;font-size:19px;cursor:pointer;font-weight:bold;
 }
 .music-button:hover{
- transform:scale(1.08);
- box-shadow:0 0 15px rgba(245,199,94,.4);
+ transform:scale(1.08);box-shadow:0 0 15px rgba(245,199,94,.4);
 }
-.music-details{
- display:flex;
- flex-direction:column;
- gap:5px;
- min-width:105px;
-}
-.music-title{
- color:var(--gold);
- font-size:12px;
- font-weight:bold;
-}
-.music-status{
- color:#a9b9c8;
- font-size:10px;
-}
-.volume-control{
- width:75px;
- accent-color:var(--gold);
- cursor:pointer;
-}
-.music-playing{
- animation:musicGlow 1.8s infinite alternate;
-}
+.music-details{display:flex;flex-direction:column;gap:5px;min-width:105px}
+.music-title{color:var(--gold);font-size:12px;font-weight:bold}
+.music-status{color:#a9b9c8;font-size:10px}
+.volume-control{width:75px;accent-color:var(--gold);cursor:pointer}
+.music-playing{animation:musicGlow 1.8s infinite alternate}
 @keyframes musicGlow{
  from{box-shadow:0 0 5px rgba(245,199,94,.2)}
  to{box-shadow:0 0 17px rgba(245,199,94,.65)}
 }
-
 @media(max-width:500px){
  nav{gap:6px}
  nav a{padding:8px 9px;font-size:12px}
@@ -337,12 +185,7 @@ footer p{font-size:12px;line-height:1.7}
  .card img{height:115px}
  h2{font-size:22px}
  .banner{max-height:300px}
- .music-player{
-  right:10px;
-  bottom:10px;
-  gap:7px;
-  padding:8px;
- }
+ .music-player{right:10px;bottom:10px;gap:7px;padding:8px}
  .music-button{width:40px;height:40px}
  .music-details{min-width:90px}
  .volume-control{width:58px}
@@ -352,11 +195,7 @@ footer p{font-size:12px;line-height:1.7}
 
 <body>
 <header>
- <img
-  class="banner"
-  src="Recursos%20Variados/banner1.png"
-  alt="Banner de Blox Fruits"
- >
+ <img class="banner" src="Recursos%20Variados/banner1.png" alt="Banner de Blox Fruits">
 </header>
 
 <nav>
@@ -373,18 +212,9 @@ footer p{font-size:12px;line-height:1.7}
  <div class="music-details">
   <span class="music-title">🎵 EXPLORER</span>
   <span class="music-status" id="musicStatus">Música pausada</span>
-  <input
-   class="volume-control"
-   id="volumeControl"
-   type="range"
-   min="0"
-   max="1"
-   step="0.01"
-   value="0.5"
-   aria-label="Volumen"
-  >
+  <input class="volume-control" id="volumeControl" type="range"
+   min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
  </div>
-
  <audio id="backgroundMusic" loop preload="none">
   <source src="Recursos%20Variados/Explorer.mp3" type="audio/mpeg">
   Tu navegador no puede reproducir este audio.
@@ -465,7 +295,6 @@ footer p{font-size:12px;line-height:1.7}
  </div>
  <div class="section-line"></div>
  <p class="intro">Cada raza posee características y habilidades especiales.</p>
-
  <div class="grid">
   <details class="card">
    <summary><span>Humano</span></summary>
@@ -581,7 +410,7 @@ const espadas = [
 ["Pole Segunda Forma","Pole_282nd_Form29_Sword.png"],
 ["Rengoku","Rengoku_Sword.png"],
 ["Sable","Saber_Sword.png"],
-["Shisui","Shisui_Sword.png"],
+["Shisui","Shisui.png"],
 ["Ancla Tiburón","Shark_Anchor_Sword.png"],
 ["Sierra Tiburón","Shark_Saw_Sword.png"],
 ["Bastón del Alma","Soul_Cane_Sword.png"],
@@ -598,7 +427,6 @@ const espadas = [
 
 function crearTarjetas(datos,carpeta,contenedor,tipo){
  const grid=document.getElementById(contenedor);
-
  datos.forEach(item=>{
   const nombre=item[0];
   const archivo=item[1];
@@ -639,7 +467,6 @@ function configurarBusqueda(inputId,gridId){
 
  input.addEventListener("input",function(){
   const busqueda=this.value.toLowerCase().trim();
-
   grid.querySelectorAll(".card").forEach(card=>{
    const nombre=card.querySelector("summary").textContent.toLowerCase();
    card.classList.toggle("hidden",!nombre.includes(busqueda));
@@ -689,6 +516,5 @@ musica.addEventListener("error",()=>{
  estadoMusica.textContent="No se encontró Explorer.mp3";
 });
 </script>
-
 </body>
 </html>
