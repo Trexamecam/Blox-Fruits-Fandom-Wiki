@@ -44,7 +44,7 @@ body:before{
 .gate{
  position:fixed;inset:0;z-index:1000;
  display:flex;align-items:center;justify-content:center;
- padding:20px;
+ padding:20px;overflow-y:auto;
  background:
  radial-gradient(ellipse at 50% 0%,#244663 0%,transparent 60%),
  linear-gradient(180deg,#081522,#0b1725);
@@ -75,8 +75,13 @@ body:before{
 }
 
 .captcha-container{
- display:flex;justify-content:center;
+ display:flex;justify-content:center;align-items:center;
  margin:20px 0;min-height:78px;
+}
+
+#captcha{
+ min-height:78px;
+ display:flex;justify-content:center;
 }
 
 .gate-button{
@@ -324,7 +329,7 @@ footer p{font-size:12px;line-height:1.7}
   </button>
 
   <div class="gate-status" id="gateStatus">
-   Completa el CAPTCHA para continuar.
+   Cargando verificación de Google...
   </div>
  </div>
 </div>
@@ -514,27 +519,46 @@ function mostrarEstado(mensaje,tipo=""){
  gateStatus.className="gate-status "+tipo;
 }
 
-/* GOOGLE RECAPTCHA V2 */
+/* GOOGLE RECAPTCHA V2: SE EJECUTA CUANDO GOOGLE TERMINA DE CARGAR */
 window.onRecaptchaLoad = function(){
- captchaWidget = grecaptcha.render("captcha",{
-  sitekey:SITE_KEY,
-  callback:function(token){
-   captchaToken=token;
-   enterButton.disabled=false;
-   mostrarEstado("Verificación completada. Ya puedes entrar.","success");
-  },
-  "expired-callback":function(){
-   captchaToken="";
-   enterButton.disabled=true;
-   mostrarEstado("La verificación expiró. Complétala otra vez.","error");
-  },
-  "error-callback":function(){
-   captchaToken="";
-   enterButton.disabled=true;
-   mostrarEstado("No se pudo cargar el CAPTCHA. Recarga la página.","error");
+ try{
+  if(typeof grecaptcha==="undefined"){
+   mostrarEstado("Google no está disponible. Recarga la página.","error");
+   return;
   }
- });
+
+  captchaWidget = grecaptcha.render("captcha",{
+   sitekey:SITE_KEY,
+   callback:function(token){
+    captchaToken=token;
+    enterButton.disabled=false;
+    mostrarEstado("Verificación completada. Ya puedes entrar.","success");
+   },
+   "expired-callback":function(){
+    captchaToken="";
+    enterButton.disabled=true;
+    mostrarEstado("La verificación expiró. Complétala otra vez.","error");
+   },
+   "error-callback":function(){
+    captchaToken="";
+    enterButton.disabled=true;
+    mostrarEstado("Google no pudo mostrar el CAPTCHA. Revisa tu conexión.","error");
+   }
+  });
+
+  mostrarEstado("Completa la verificación de Google.");
+ }catch(error){
+  console.error("Error al mostrar reCAPTCHA:",error);
+  mostrarEstado("No se pudo iniciar el CAPTCHA. Recarga la página.","error");
+ }
 };
+
+/* SI LA API DE GOOGLE NO CARGA */
+function captchaNoDisponible(){
+ if(captchaWidget===null){
+  mostrarEstado("No se pudo cargar Google reCAPTCHA. Comprueba tu conexión o inténtalo más tarde.","error");
+ }
+}
 
 /* COMPROBAR CAPTCHA EN CLOUDFLARE */
 enterButton.addEventListener("click",async function(){
@@ -554,17 +578,15 @@ enterButton.addEventListener("click",async function(){
   });
 
   if(!response.ok){
-   throw new Error("El servidor respondió con un error.");
+   throw new Error("El servidor respondió con un error: "+response.status);
   }
 
   const result=await response.json();
 
   if(result.success===true){
    mostrarEstado("¡Verificación correcta! Bienvenido, pirata.","success");
-
    gate.style.display="none";
    siteContent.hidden=false;
-
   }else{
    captchaToken="";
    mostrarEstado("Google no pudo verificarte. Inténtalo de nuevo.","error");
@@ -576,7 +598,7 @@ enterButton.addEventListener("click",async function(){
   captchaToken="";
   mostrarEstado("No pudimos conectar con el servidor. Inténtalo otra vez.","error");
 
-  if(captchaWidget!==null){
+  if(captchaWidget!==null && typeof grecaptcha!=="undefined"){
    grecaptcha.reset(captchaWidget);
   }
  }
@@ -695,30 +717,4 @@ function crearTarjetas(datos,carpeta,contenedor,tipo){
   const texto=document.createElement("span");
   texto.textContent=nombre;
 
-  resumen.appendChild(imagen);
-  resumen.appendChild(texto);
-
-  const info=document.createElement("div");
-  info.className="info";
-  info.innerHTML="<strong>"+tipo+":</strong> "+nombre+
-  "<br><strong>Archivo:</strong> "+archivo;
-
-  ficha.appendChild(resumen);
-  ficha.appendChild(info);
-  grid.appendChild(ficha);
- });
-}
-
-crearTarjetas(frutas,"images","frutasGrid","Fruta");
-crearTarjetas(espadas,"Swords","espadasGrid","Espada");
-
-/* BUSCADORES */
-function configurarBusqueda(inputId,gridId){
- const input=document.getElementById(inputId);
- const grid=document.getElementById(gridId);
-
- input.addEventListener("input",function(){
-  const busqueda=this.value.toLowerCase().trim();
-
-  grid.querySelectorAll(".card").forEach(card=>{
-   const nombre=card.querySelector("summary").textContent.toLowe
+  resumen.appendChild(
