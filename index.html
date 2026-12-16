@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,7 +19,6 @@
 }
 
 html{scroll-behavior:smooth}
-
 body{
  margin:0;
  color:var(--text);
@@ -30,7 +30,6 @@ body{
  min-height:100vh;
  overflow-x:hidden;
 }
-
 body:before{
  content:"";
  position:fixed;
@@ -53,7 +52,6 @@ header{
  background:#081522;
  border-bottom:2px solid var(--gold2);
 }
-
 .banner{
  display:block;
  width:100%;
@@ -76,7 +74,6 @@ nav{
  z-index:20;
  backdrop-filter:blur(12px);
 }
-
 nav a{
  color:#e8d7a7;
  text-decoration:none;
@@ -87,7 +84,6 @@ nav a{
  font-weight:bold;
  transition:.25s;
 }
-
 nav a:hover{
  color:#111;
  background:var(--gold);
@@ -111,7 +107,6 @@ section{
  gap:12px;
  margin-bottom:12px;
 }
-
 .section-icon{
  width:46px;
  height:46px;
@@ -136,7 +131,6 @@ h2{
  background:linear-gradient(90deg,var(--gold2),transparent);
  margin:12px 0 18px;
 }
-
 .intro{
  color:var(--muted);
  line-height:1.6;
@@ -155,7 +149,6 @@ h2{
  outline:none;
  font-size:14px;
 }
-
 .search-box:focus{
  border-color:var(--gold);
  box-shadow:0 0 12px rgba(245,199,94,.15);
@@ -166,7 +159,6 @@ h2{
  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
  gap:14px;
 }
-
 .card{
  background:linear-gradient(145deg,#1c3449,#101f30);
  border:1px solid #344c61;
@@ -175,13 +167,11 @@ h2{
  transition:transform .25s,border-color .25s,box-shadow .25s;
  box-shadow:0 5px 15px rgba(0,0,0,.18);
 }
-
 .card:hover{
  transform:translateY(-5px);
  border-color:var(--gold);
  box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 12px rgba(245,199,94,.1);
 }
-
 .card summary{
  cursor:pointer;
  list-style:none;
@@ -191,7 +181,6 @@ h2{
  font-weight:bold;
  font-size:13px;
 }
-
 .card summary::-webkit-details-marker{display:none}
 
 .card img{
@@ -201,12 +190,10 @@ h2{
  padding:10px;
  background:linear-gradient(180deg,#0e1c2b,#172b3d);
 }
-
 .card summary span{
  display:block;
  padding:8px 2px 4px;
 }
-
 .card[open]{border-color:var(--gold)}
 
 .info{
@@ -218,7 +205,6 @@ h2{
  background:rgba(5,15,25,.35);
  overflow-wrap:anywhere;
 }
-
 .info strong{color:var(--gold)}
 
 .sea-grid{
@@ -226,7 +212,6 @@ h2{
  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
  gap:18px;
 }
-
 .sea-card{
  position:relative;
  background:linear-gradient(145deg,#1d394f,#101e2e);
@@ -238,18 +223,15 @@ h2{
  box-shadow:0 8px 22px rgba(0,0,0,.25);
  transition:.25s;
 }
-
 .sea-card:hover{
  transform:translateY(-5px);
  box-shadow:0 0 22px rgba(245,199,94,.15);
 }
-
 .sea-card h3{
  color:var(--gold);
  letter-spacing:1px;
  margin:5px 0 14px;
 }
-
 .sea-card img{
  width:100%;
  height:auto;
@@ -270,7 +252,6 @@ h2{
  color:#c6d2dc;
  line-height:1.6;
 }
-
 .placeholder h3{color:var(--gold)}
 
 footer{
@@ -281,14 +262,11 @@ footer{
  border-top:2px solid var(--gold2);
  color:#9fb0bf;
 }
-
 .footer-logo{font-size:30px;margin-bottom:8px}
-
 footer strong{
  color:var(--gold);
  letter-spacing:2px;
 }
-
 footer p{font-size:12px;line-height:1.7}
 
 .hidden{display:none!important}
@@ -308,7 +286,6 @@ footer p{font-size:12px;line-height:1.7}
  border-radius:16px;
  box-shadow:0 5px 25px rgba(0,0,0,.55);
 }
-
 .music-button{
  width:43px;
  height:43px;
@@ -320,40 +297,33 @@ footer p{font-size:12px;line-height:1.7}
  cursor:pointer;
  font-weight:bold;
 }
-
 .music-button:hover{
  transform:scale(1.08);
  box-shadow:0 0 15px rgba(245,199,94,.4);
 }
-
 .music-details{
  display:flex;
  flex-direction:column;
  gap:5px;
  min-width:105px;
 }
-
 .music-title{
  color:var(--gold);
  font-size:12px;
  font-weight:bold;
 }
-
 .music-status{
  color:#a9b9c8;
  font-size:10px;
 }
-
 .volume-control{
  width:75px;
  accent-color:var(--gold);
  cursor:pointer;
 }
-
 .music-playing{
  animation:musicGlow 1.8s infinite alternate;
 }
-
 @keyframes musicGlow{
  from{box-shadow:0 0 5px rgba(245,199,94,.2)}
  to{box-shadow:0 0 17px rgba(245,199,94,.65)}
@@ -381,7 +351,6 @@ footer p{font-size:12px;line-height:1.7}
 </head>
 
 <body>
-
 <header>
  <img
   class="banner"
@@ -401,7 +370,6 @@ footer p{font-size:12px;line-height:1.7}
 <!-- REPRODUCTOR -->
 <div class="music-player" id="musicPlayer">
  <button class="music-button" id="musicButton" aria-label="Reproducir música">▶</button>
-
  <div class="music-details">
   <span class="music-title">🎵 EXPLORER</span>
   <span class="music-status" id="musicStatus">Música pausada</span>
@@ -424,7 +392,6 @@ footer p{font-size:12px;line-height:1.7}
 </div>
 
 <main>
-
 <section id="frutas">
  <div class="section-heading">
   <div class="section-icon">🍈</div>
@@ -454,7 +421,6 @@ footer p{font-size:12px;line-height:1.7}
  </div>
  <div class="section-line"></div>
  <p class="intro">Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.</p>
-
  <div class="sea-grid">
   <div class="sea-card">
    <h3>🌊 PRIMER MAR</h3>
@@ -478,7 +444,6 @@ footer p{font-size:12px;line-height:1.7}
  </div>
  <div class="section-line"></div>
  <p class="intro">Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.</p>
-
  <div class="placeholder">
   <h3>⚔️ Jefes del Primer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
@@ -502,45 +467,36 @@ footer p{font-size:12px;line-height:1.7}
  <p class="intro">Cada raza posee características y habilidades especiales.</p>
 
  <div class="grid">
-
   <details class="card">
    <summary><span>Humano</span></summary>
    <div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div>
   </details>
-
   <details class="card">
    <summary><span>Visón</span></summary>
    <div class="info">Raza conocida por su velocidad y movilidad.</div>
   </details>
-
   <details class="card">
    <summary><span>Hombre Pez</span></summary>
    <div class="info">Raza relacionada con el agua y la resistencia.</div>
   </details>
-
   <details class="card">
    <summary><span>Ángel</span></summary>
    <div class="info">Raza con habilidades especiales relacionadas con el cielo.</div>
   </details>
-
   <details class="card">
    <summary><span>Ghoul</span></summary>
    <div class="info">Raza con habilidades especiales de combate y recuperación.</div>
   </details>
-
   <details class="card">
    <summary><span>Cyborg</span></summary>
    <div class="info">Raza con habilidades tecnológicas y energía.</div>
   </details>
-
   <details class="card">
    <summary><span>Draco</span></summary>
    <div class="info">Raza con habilidades especiales relacionadas con los dragones.</div>
   </details>
-
  </div>
 </section>
-
 </main>
 
 <footer>
@@ -621,7 +577,7 @@ const espadas = [
 ["Hoja de Medianoche","Midnight_Blade_Sword.png"],
 ["Oroshi","Oroshi_Sword.png"],
 ["Tubo","Pipe_Sword.png"],
-["Pole Primera Forma","Pole_281st_Form29.webp"],
+["Pole Primera Forma","Pole_281st_Form29.png"],
 ["Pole Segunda Forma","Pole_282nd_Form29_Sword.png"],
 ["Rengoku","Rengoku_Sword.png"],
 ["Sable","Saber_Sword.png"],
@@ -642,6 +598,7 @@ const espadas = [
 
 function crearTarjetas(datos,carpeta,contenedor,tipo){
  const grid=document.getElementById(contenedor);
+
  datos.forEach(item=>{
   const nombre=item[0];
   const archivo=item[1];
@@ -682,6 +639,7 @@ function configurarBusqueda(inputId,gridId){
 
  input.addEventListener("input",function(){
   const busqueda=this.value.toLowerCase().trim();
+
   grid.querySelectorAll(".card").forEach(card=>{
    const nombre=card.querySelector("summary").textContent.toLowerCase();
    card.classList.toggle("hidden",!nombre.includes(busqueda));
@@ -733,5 +691,4 @@ musica.addEventListener("error",()=>{
 </script>
 
 </body>
-                                                                    </html>
-                                                                    
+</html>
