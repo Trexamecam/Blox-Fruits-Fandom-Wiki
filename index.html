@@ -1,520 +1,495 @@
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blox Fruits - Enciclopedia Pirata</title>
-
-<style>
-*{box-sizing:border-box}
-:root{
- --gold:#f5c75e;
- --gold2:#c58b27;
- --blue:#102b43;
- --panel:#142437;
- --text:#f4f1e9;
- --muted:#a9b9c8;
-}
-html{scroll-behavior:smooth}
-body{
- margin:0;color:var(--text);font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 50% 0%,#244663 0%,transparent 48%),
- radial-gradient(ellipse at 0% 40%,#102d45 0%,transparent 40%),
- linear-gradient(180deg,#081522,#0b1725 45%,#080f19);
- min-height:100vh;overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- opacity:.18;
- background-image:
- radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(2px 2px at 100px 90px,#e8c66c,transparent),
- radial-gradient(1px 1px at 180px 160px,#fff,transparent);
- background-size:220px 200px;
-}
-header{
- min-height:0;position:relative;padding:0;overflow:hidden;
- background:#081522;border-bottom:2px solid var(--gold2);
-}
-.banner{
- display:block;width:100%;height:auto;max-height:440px;
- object-fit:cover;object-position:center;
-}
-nav{
- display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
- padding:13px 8px;background:rgba(8,20,33,.95);
- border-bottom:1px solid rgba(245,199,94,.35);
- position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
-}
-nav a{
- color:#e8d7a7;text-decoration:none;padding:10px 13px;
- border:1px solid rgba(197,139,39,.5);border-radius:7px;
- font-size:13px;font-weight:bold;transition:.25s;
-}
-nav a:hover{
- color:#111;background:var(--gold);
- box-shadow:0 0 16px rgba(245,199,94,.3);
-}
-main{max-width:1250px;padding:15px;margin:auto}
-section{margin:42px 0 55px;scroll-margin-top:85px}
-.section-heading{
- display:flex;align-items:center;gap:12px;margin-bottom:12px;
-}
-.section-icon{
- width:46px;height:46px;display:grid;place-items:center;
- border:1px solid var(--gold2);border-radius:12px;
- background:linear-gradient(145deg,#263e51,#101e2d);
- font-size:23px;box-shadow:0 0 18px rgba(197,139,39,.12);
-}
-h2{
- color:var(--gold);font-size:25px;margin:0;letter-spacing:1px;
-}
-.section-line{
- height:2px;background:linear-gradient(90deg,var(--gold2),transparent);
- margin:12px 0 18px;
-}
-.intro{
- color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:18px;
-}
-.search-box{
- width:100%;padding:13px 15px;margin:0 0 18px;
- border:1px solid #476078;border-radius:10px;
- background:#0e1d2c;color:white;outline:none;font-size:14px;
-}
-.search-box:focus{
- border-color:var(--gold);box-shadow:0 0 12px rgba(245,199,94,.15);
-}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:14px;
-}
-.card{
- background:linear-gradient(145deg,#1c3449,#101f30);
- border:1px solid #344c61;border-radius:12px;overflow:hidden;
- transition:transform .25s,border-color .25s,box-shadow .25s;
- box-shadow:0 5px 15px rgba(0,0,0,.18);
-}
-.card:hover{
- transform:translateY(-5px);border-color:var(--gold);
- box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 12px rgba(245,199,94,.1);
-}
-.card summary{
- cursor:pointer;list-style:none;text-align:center;padding:10px;
- color:#f5d98e;font-weight:bold;font-size:13px;
-}
-.card summary::-webkit-details-marker{display:none}
-.card img{
- width:100%;height:125px;object-fit:contain;padding:10px;
- background:linear-gradient(180deg,#0e1c2b,#172b3d);
-}
-.card summary span{display:block;padding:8px 2px 4px}
-.card[open]{border-color:var(--gold)}
-.info{
- padding:13px;border-top:1px solid #3d5265;color:#c6d2dc;
- font-size:13px;line-height:1.6;background:rgba(5,15,25,.35);
- overflow-wrap:anywhere;
-}
-.info strong{color:var(--gold)}
-.sea-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:18px;
-}
-.sea-card{
- position:relative;background:linear-gradient(145deg,#1d394f,#101e2e);
- border:1px solid var(--gold2);border-radius:14px;padding:15px;
- text-align:center;overflow:hidden;
- box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.25s;
-}
-.sea-card:hover{
- transform:translateY(-5px);box-shadow:0 0 22px rgba(245,199,94,.15);
-}
-.sea-card h3{color:var(--gold);letter-spacing:1px;margin:5px 0 14px}
-.sea-card img{
- width:100%;height:auto;max-height:350px;object-fit:contain;
- border-radius:8px;background:#091725;border:1px solid #344c61;
-}
-.placeholder{
- background:linear-gradient(145deg,#1b3449,#101e2d);
- border:1px solid #344c61;border-left:3px solid var(--gold2);
- border-radius:10px;padding:18px;margin:14px 0;
- color:#c6d2dc;line-height:1.6;
-}
-.placeholder h3{color:var(--gold)}
-footer{
- margin-top:60px;padding:35px 15px;text-align:center;
- background:linear-gradient(180deg,#101f30,#07111c);
- border-top:2px solid var(--gold2);color:#9fb0bf;
-}
-.footer-logo{font-size:30px;margin-bottom:8px}
-footer strong{color:var(--gold);letter-spacing:2px}
-footer p{font-size:12px;line-height:1.7}
-.hidden{display:none!important}
-
-/* REPRODUCTOR DE MUSICA */
-.music-player{
- position:fixed;right:18px;bottom:18px;z-index:100;
- display:flex;align-items:center;gap:10px;padding:10px 13px;
- background:linear-gradient(145deg,#1d394f,#091725);
- border:1px solid var(--gold2);border-radius:16px;
- box-shadow:0 5px 25px rgba(0,0,0,.55);
-}
-.music-button{
- width:43px;height:43px;border:1px solid var(--gold);
- border-radius:50%;background:linear-gradient(145deg,#f5c75e,#c58b27);
- color:#172333;font-size:19px;cursor:pointer;font-weight:bold;
-}
-.music-button:hover{
- transform:scale(1.08);box-shadow:0 0 15px rgba(245,199,94,.4);
-}
-.music-details{display:flex;flex-direction:column;gap:5px;min-width:105px}
-.music-title{color:var(--gold);font-size:12px;font-weight:bold}
-.music-status{color:#a9b9c8;font-size:10px}
-.volume-control{width:75px;accent-color:var(--gold);cursor:pointer}
-.music-playing{animation:musicGlow 1.8s infinite alternate}
-@keyframes musicGlow{
- from{box-shadow:0 0 5px rgba(245,199,94,.2)}
- to{box-shadow:0 0 17px rgba(245,199,94,.65)}
-}
-@media(max-width:500px){
- nav{gap:6px}
- nav a{padding:8px 9px;font-size:12px}
- main{padding:12px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .card img{height:115px}
- h2{font-size:22px}
- .banner{max-height:300px}
- .music-player{right:10px;bottom:10px;gap:7px;padding:8px}
- .music-button{width:40px;height:40px}
- .music-details{min-width:90px}
- .volume-control{width:58px}
-}
-</style>
-</head>
-
-<body>
-<header>
- <img class="banner" src="Recursos%20Variados/banner1.png" alt="Banner de Blox Fruits">
-</header>
-
-<nav>
- <a href="#frutas">🍈 Frutas</a>
- <a href="#espadas">⚔️ Espadas</a>
- <a href="#islas">🏝️ Islas</a>
- <a href="#jefes">👹 Jefes</a>
- <a href="#razas">🧬 Razas</a>
-</nav>
-
-<!-- REPRODUCTOR -->
-<div class="music-player" id="musicPlayer">
- <button class="music-button" id="musicButton" aria-label="Reproducir música">▶</button>
- <div class="music-details">
-  <span class="music-title">🎵 EXPLORER</span>
-  <span class="music-status" id="musicStatus">Música pausada</span>
-  <input class="volume-control" id="volumeControl" type="range"
-   min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
- </div>
- <audio id="backgroundMusic" loop preload="none">
-  <source src="Recursos%20Variados/Explorer.mp3" type="audio/mpeg">
-  Tu navegador no puede reproducir este audio.
- </audio>
-</div>
-
-<main>
-<section id="frutas">
- <div class="section-heading">
-  <div class="section-icon">🍈</div>
-  <h2>FRUTAS DEL DIABLO</h2>
- </div>
- <div class="section-line"></div>
- <p class="intro">Descubre los poderes que esconden las frutas. Selecciona una para consultar su ficha.</p>
- <input class="search-box" id="buscarFrutas" placeholder="🔎 Buscar una fruta...">
- <div class="grid" id="frutasGrid"></div>
-</section>
-
-<section id="espadas">
- <div class="section-heading">
-  <div class="section-icon">⚔️</div>
-  <h2>ARSENAL DE ESPADAS</h2>
- </div>
- <div class="section-line"></div>
- <p class="intro">Armas legendarias, espadas poderosas y tesoros de grandes guerreros.</p>
- <input class="search-box" id="buscarEspadas" placeholder="🔎 Buscar una espada...">
- <div class="grid" id="espadasGrid"></div>
-</section>
-
-<section id="islas">
- <div class="section-heading">
-  <div class="section-icon">🏝️</div>
-  <h2>MAPAS Y MARES</h2>
- </div>
- <div class="section-line"></div>
- <p class="intro">Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.</p>
- <div class="sea-grid">
-  <div class="sea-card">
-   <h3>🌊 PRIMER MAR</h3>
-   <img src="Recursos%20Variados/Sea_1.png" alt="Mapa del Primer Mar">
-  </div>
-  <div class="sea-card">
-   <h3>🌊 SEGUNDO MAR</h3>
-   <img src="Recursos%20Variados/Sea_2.png" alt="Mapa del Segundo Mar">
-  </div>
-  <div class="sea-card">
-   <h3>🌊 TERCER MAR</h3>
-   <img src="Recursos%20Variados/Sea_3.png" alt="Mapa del Tercer Mar">
-  </div>
- </div>
-</section>
-
-<section id="jefes">
- <div class="section-heading">
-  <div class="section-icon">👹</div>
-  <h2>JEFES Y ENEMIGOS</h2>
- </div>
- <div class="section-line"></div>
- <p class="intro">Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.</p>
- <div class="placeholder">
-  <h3>⚔️ Jefes del Primer Mar</h3>
-  <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
- </div>
- <div class="placeholder">
-  <h3>⚔️ Jefes del Segundo Mar</h3>
-  <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
- </div>
- <div class="placeholder">
-  <h3>⚔️ Jefes del Tercer Mar</h3>
-  <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
- </div>
-</section>
-
-<section id="razas">
- <div class="section-heading">
-  <div class="section-icon">🧬</div>
-  <h2>RAZAS</h2>
- </div>
- <div class="section-line"></div>
- <p class="intro">Cada raza posee características y habilidades especiales.</p>
- <div class="grid">
-  <details class="card">
-   <summary><span>Humano</span></summary>
-   <div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div>
-  </details>
-  <details class="card">
-   <summary><span>Visón</span></summary>
-   <div class="info">Raza conocida por su velocidad y movilidad.</div>
-  </details>
-  <details class="card">
-   <summary><span>Hombre Pez</span></summary>
-   <div class="info">Raza relacionada con el agua y la resistencia.</div>
-  </details>
-  <details class="card">
-   <summary><span>Ángel</span></summary>
-   <div class="info">Raza con habilidades especiales relacionadas con el cielo.</div>
-  </details>
-  <details class="card">
-   <summary><span>Ghoul</span></summary>
-   <div class="info">Raza con habilidades especiales de combate y recuperación.</div>
-  </details>
-  <details class="card">
-   <summary><span>Cyborg</span></summary>
-   <div class="info">Raza con habilidades tecnológicas y energía.</div>
-  </details>
-  <details class="card">
-   <summary><span>Draco</span></summary>
-   <div class="info">Raza con habilidades especiales relacionadas con los dragones.</div>
-  </details>
- </div>
-</section>
-</main>
-
-<footer>
- <div class="footer-logo">🏴‍☠️</div>
- <strong>BLOX FRUITS WIKI</strong>
- <p>Una aventura, tres mares y un mundo lleno de tesoros.</p>
- <p>✦ La aventura nunca termina ✦</p>
-</footer>
-
-<script>
-const frutas = [
-["Cohete","Rocket_Fruit.png"],
-["Giro","Spin_Fruit.png"],
-["Cuchilla","Blade_Fruit.png"],
-["Resorte","Spring_Fruit.png"],
-["Bomba","Bomb_Fruit.png"],
-["Humo","Smoke_Fruit.png"],
-["Púa","Spike_Fruit.png"],
-["Llama","Flame_Fruit.png"],
-["Hielo","Ice_Fruit.png"],
-["Arena","Sand_Fruit.png"],
-["Oscuridad","Dark_Fruit.png"],
-["Águila","Eagle_Fruit.png"],
-["Diamante","Diamond_Fruit.png"],
-["Luz","Light_Fruit.png"],
-["Goma","Rubber_Fruit.png"],
-["Fantasma","Ghost_Fruit.png"],
-["Magma","Magma_Fruit.png"],
-["Terremoto","Quake_Fruit.png"],
-["Buda","Buddha_Fruit.png"],
-["Amor","Love_Fruit.png"],
-["Creación","Creation_Fruit.png"],
-["Araña","Spider_Fruit.png"],
-["Sonido","Sound_Fruit.png"],
-["Fénix","Phoenix_Fruit.png"],
-["Portal","Portal_Fruit.png"],
-["Relámpago","Lightning_Fruit.png"],
-["Dolor","Pain_Fruit.png"],
-["Ventisca","Blizzard_Fruit.png"],
-["Gravedad","Gravity_Fruit.png"],
-["Mamut","Mammoth_Fruit.png"],
-["T-Rex","T-Rex_Fruit.png"],
-["Masa","Dough_Fruit.png"],
-["Sombra","Shadow_Fruit.png"],
-["Veneno","Venom_Fruit.png"],
-["Gas","Gas_Fruit.png"],
-["Espíritu","Spirit_Fruit.png"],
-["Tigre","Tiger_Fruit.png"],
-["Yeti","Yeti_Fruit.png"],
-["Imán","Magnet_Fruit.png"],
-["Kitsune","Kitsune_Fruit.png"],
-["Control","Control_Fruit.png"],
-["Dragón Oeste","Dragon_West.png"],
-["Dragón Este","Dragon_East.png"]
-];
-
-const espadas = [
-["Bisento","Bisento_Sword.png"],
-["Buddy Sword","Buddy_Sword.png"],
-["Canvander","Canvander.png"],
-["Katana Maldita Doble","Cursed_Dual_Katana_Sword.png"],
-["Cutlass","Cutlass_Sword.png"],
-["Dark Blade","Dark_Blade_Sword.png"],
-["Dark Dagger","Dark_Dagger_Sword.png"],
-["Tridente Dragón","Dragon_Trident_Sword.png"],
-["Dragonheart","Dragonheart_Sword.png"],
-["Katana Doble","Dual_Katana_Sword.png"],
-["Hoja de Doble Cabeza","Dual-Headed_Blade_Sword.png"],
-["Trofeo de Pesca","Fishing_Trophy_Sword.png"],
-["Mayal","Flail_Sword.png"],
-["Lámpara Fox","Fox_Lamp_Sword.png"],
-["Hoja de Gravedad","Gravity_Blade_Sword.png"],
-["Guadaña Sagrada","Hallow_Scythe_Sword.png"],
-["Maza de Hierro","Iron_Mace_Sword.png"],
-["Katana","Katana_Sword.png"],
-["Koko","Koko_Sword.png"],
-["Espada Larga","Longsword_Sword.png"],
-["Hoja de Medianoche","Midnight_Blade_Sword.png"],
-["Oroshi","Oroshi_Sword.png"],
-["Tubo","Pipe_Sword.png"],
-["Pole Primera Forma","Pole_281st_Form29.png"],
-["Pole Segunda Forma","Pole_282nd_Form29_Sword.png"],
-["Rengoku","Rengoku_Sword.png"],
-["Sable","Saber_Sword.png"],
-["Shisui","Shisui.png"],
-["Ancla Tiburón","Shark_Anchor_Sword.png"],
-["Sierra Tiburón","Shark_Saw_Sword.png"],
-["Bastón del Alma","Soul_Cane_Sword.png"],
-["Tridente con Púas","Spikey_Trident_Sword.png"],
-["Tridente","Trident_Sword.png"],
-["Triple Dark Blade","Triple_Dark_Blade_Sword.png"],
-["Katana Triple","Triple_Katana_Sword.png"],
-["Katana Triple Verdadera","True_Triple_Katana_Sword.png"],
-["Tushita","Tushita_Sword.png"],
-["Ganchos Gemelos","Twin_Hooks_Sword.png"],
-["Espada del Guardián","Wardens_Sword_Sword.png"],
-["Yama","Yama_Sword.png"]
-];
-
-function crearTarjetas(datos,carpeta,contenedor,tipo){
- const grid=document.getElementById(contenedor);
- datos.forEach(item=>{
-  const nombre=item[0];
-  const archivo=item[1];
-
-  const ficha=document.createElement("details");
-  ficha.className="card";
-
-  const resumen=document.createElement("summary");
-  const imagen=document.createElement("img");
-  imagen.src=carpeta+"/"+archivo;
-  imagen.alt=nombre;
-  imagen.loading="lazy";
-  imagen.onerror=function(){this.style.display="none"};
-
-  const texto=document.createElement("span");
-  texto.textContent=nombre;
-
-  resumen.appendChild(imagen);
-  resumen.appendChild(texto);
-
-  const info=document.createElement("div");
-  info.className="info";
-  info.innerHTML="<strong>"+tipo+":</strong> "+nombre+
-  "<br><strong>Archivo:</strong> "+archivo;
-
-  ficha.appendChild(resumen);
-  ficha.appendChild(info);
-  grid.appendChild(ficha);
- });
-}
-
-crearTarjetas(frutas,"images","frutasGrid","Fruta");
-crearTarjetas(espadas,"Swords","espadasGrid","Espada");
-
-function configurarBusqueda(inputId,gridId){
- const input=document.getElementById(inputId);
- const grid=document.getElementById(gridId);
-
- input.addEventListener("input",function(){
-  const busqueda=this.value.toLowerCase().trim();
-  grid.querySelectorAll(".card").forEach(card=>{
-   const nombre=card.querySelector("summary").textContent.toLowerCase();
-   card.classList.toggle("hidden",!nombre.includes(busqueda));
-  });
- });
-}
-
-configurarBusqueda("buscarFrutas","frutasGrid");
-configurarBusqueda("buscarEspadas","espadasGrid");
-
-/* CONTROL DE MUSICA */
-const musica=document.getElementById("backgroundMusic");
-const botonMusica=document.getElementById("musicButton");
-const estadoMusica=document.getElementById("musicStatus");
-const controlVolumen=document.getElementById("volumeControl");
-const reproductor=document.getElementById("musicPlayer");
-
-musica.volume=0.5;
-musica.loop=true;
-
-botonMusica.addEventListener("click",async()=>{
- if(musica.paused){
-  try{
-   await musica.play();
-   botonMusica.textContent="Ⅱ";
-   botonMusica.setAttribute("aria-label","Pausar música");
-   estadoMusica.textContent="Reproduciendo...";
-   reproductor.classList.add("music-playing");
-  }catch(error){
-   estadoMusica.textContent="No se pudo cargar el audio";
-   console.error("Error al reproducir Explorer.mp3:",error);
-  }
- }else{
-  musica.pause();
-  botonMusica.textContent="▶";
-  botonMusica.setAttribute("aria-label","Reproducir música");
-  estadoMusica.textContent="Música pausada";
-  reproductor.classList.remove("music-playing");
- }
-});
-
-controlVolumen.addEventListener("input",()=>{
- musica.volume=Number(controlVolumen.value);
-});
-
-musica.addEventListener("error",()=>{
- estadoMusica.textContent="No se encontró Explorer.mp3";
-});
-</script>
-</body>
-</html>
+<!DOCTYPE html>  <html lang="es">  
+<head>  
+ <meta name="google-site-verification" content="UksMzZOettiicvS0t0nbTQO3rscxeRPt-SpQRw0lrqc" />  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>Blox Fruits - Enciclopedia Pirata</title>  <style>  
+*{box-sizing:border-box}  
+:root{  
+ --gold:#f5c75e;  
+ --gold2:#c58b27;  
+ --blue:#102b43;  
+ --panel:#142437;  
+ --text:#f4f1e9;  
+ --muted:#a9b9c8;  
+}  
+html{scroll-behavior:smooth}  
+body{  
+ margin:0;color:var(--text);font-family:Arial,sans-serif;  
+ background:  
+ radial-gradient(ellipse at 50% 0%,#244663 0%,transparent 48%),  
+ radial-gradient(ellipse at 0% 40%,#102d45 0%,transparent 40%),  
+ linear-gradient(180deg,#081522,#0b1725 45%,#080f19);  
+ min-height:100vh;overflow-x:hidden;  
+}  
+body:before{  
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;  
+ opacity:.18;  
+ background-image:  
+ radial-gradient(2px 2px at 20px 30px,#fff,transparent),  
+ radial-gradient(2px 2px at 100px 90px,#e8c66c,transparent),  
+ radial-gradient(1px 1px at 180px 160px,#fff,transparent);  
+ background-size:220px 200px;  
+}  
+header{  
+ min-height:0;position:relative;padding:0;overflow:hidden;  
+ background:#081522;border-bottom:2px solid var(--gold2);  
+}  
+.banner{  
+ display:block;width:100%;height:auto;max-height:440px;  
+ object-fit:cover;object-position:center;  
+}  
+nav{  
+ display:flex;flex-wrap:wrap;justify-content:center;gap:8px;  
+ padding:13px 8px;background:rgba(8,20,33,.95);  
+ border-bottom:1px solid rgba(245,199,94,.35);  
+ position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);  
+}  
+nav a{  
+ color:#e8d7a7;text-decoration:none;padding:10px 13px;  
+ border:1px solid rgba(197,139,39,.5);border-radius:7px;  
+ font-size:13px;font-weight:bold;transition:.25s;  
+}  
+nav a:hover{  
+ color:#111;background:var(--gold);  
+ box-shadow:0 0 16px rgba(245,199,94,.3);  
+}  
+main{max-width:1250px;padding:15px;margin:auto}  
+section{margin:42px 0 55px;scroll-margin-top:85px}  
+.section-heading{  
+ display:flex;align-items:center;gap:12px;margin-bottom:12px;  
+}  
+.section-icon{  
+ width:46px;height:46px;display:grid;place-items:center;  
+ border:1px solid var(--gold2);border-radius:12px;  
+ background:linear-gradient(145deg,#263e51,#101e2d);  
+ font-size:23px;box-shadow:0 0 18px rgba(197,139,39,.12);  
+}  
+h2{  
+ color:var(--gold);font-size:25px;margin:0;letter-spacing:1px;  
+}  
+.section-line{  
+ height:2px;background:linear-gradient(90deg,var(--gold2),transparent);  
+ margin:12px 0 18px;  
+}  
+.intro{  
+ color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:18px;  
+}  
+.search-box{  
+ width:100%;padding:13px 15px;margin:0 0 18px;  
+ border:1px solid #476078;border-radius:10px;  
+ background:#0e1d2c;color:white;outline:none;font-size:14px;  
+}  
+.search-box:focus{  
+ border-color:var(--gold);box-shadow:0 0 12px rgba(245,199,94,.15);  
+}  
+.grid{  
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));  
+ gap:14px;  
+}  
+.card{  
+ background:linear-gradient(145deg,#1c3449,#101f30);  
+ border:1px solid #344c61;border-radius:12px;overflow:hidden;  
+ transition:transform .25s,border-color .25s,box-shadow .25s;  
+ box-shadow:0 5px 15px rgba(0,0,0,.18);  
+}  
+.card:hover{  
+ transform:translateY(-5px);border-color:var(--gold);  
+ box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 12px rgba(245,199,94,.1);  
+}  
+.card summary{  
+ cursor:pointer;list-style:none;text-align:center;padding:10px;  
+ color:#f5d98e;font-weight:bold;font-size:13px;  
+}  
+.card summary::-webkit-details-marker{display:none}  
+.card img{  
+ width:100%;height:125px;object-fit:contain;padding:10px;  
+ background:linear-gradient(180deg,#0e1c2b,#172b3d);  
+}  
+.card summary span{display:block;padding:8px 2px 4px}  
+.card[open]{border-color:var(--gold)}  
+.info{  
+ padding:13px;border-top:1px solid #3d5265;color:#c6d2dc;  
+ font-size:13px;line-height:1.6;background:rgba(5,15,25,.35);  
+ overflow-wrap:anywhere;  
+}  
+.info strong{color:var(--gold)}  
+.sea-grid{  
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));  
+ gap:18px;  
+}  
+.sea-card{  
+ position:relative;background:linear-gradient(145deg,#1d394f,#101e2e);  
+ border:1px solid var(--gold2);border-radius:14px;padding:15px;  
+ text-align:center;overflow:hidden;  
+ box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.25s;  
+}  
+.sea-card:hover{  
+ transform:translateY(-5px);box-shadow:0 0 22px rgba(245,199,94,.15);  
+}  
+.sea-card h3{color:var(--gold);letter-spacing:1px;margin:5px 0 14px}  
+.sea-card img{  
+ width:100%;height:auto;max-height:350px;object-fit:contain;  
+ border-radius:8px;background:#091725;border:1px solid #344c61;  
+}  
+.placeholder{  
+ background:linear-gradient(145deg,#1b3449,#101e2d);  
+ border:1px solid #344c61;border-left:3px solid var(--gold2);  
+ border-radius:10px;padding:18px;margin:14px 0;  
+ color:#c6d2dc;line-height:1.6;  
+}  
+.placeholder h3{color:var(--gold)}  
+footer{  
+ margin-top:60px;padding:35px 15px;text-align:center;  
+ background:linear-gradient(180deg,#101f30,#07111c);  
+ border-top:2px solid var(--gold2);color:#9fb0bf;  
+}  
+.footer-logo{font-size:30px;margin-bottom:8px}  
+footer strong{color:var(--gold);letter-spacing:2px}  
+footer p{font-size:12px;line-height:1.7}  
+.hidden{display:none!important}  
+  
+/* REPRODUCTOR DE MUSICA */  
+.music-player{  
+ position:fixed;right:18px;bottom:18px;z-index:100;  
+ display:flex;align-items:center;gap:10px;padding:10px 13px;  
+ background:linear-gradient(145deg,#1d394f,#091725);  
+ border:1px solid var(--gold2);border-radius:16px;  
+ box-shadow:0 5px 25px rgba(0,0,0,.55);  
+}  
+.music-button{  
+ width:43px;height:43px;border:1px solid var(--gold);  
+ border-radius:50%;background:linear-gradient(145deg,#f5c75e,#c58b27);  
+ color:#172333;font-size:19px;cursor:pointer;font-weight:bold;  
+}  
+.music-button:hover{  
+ transform:scale(1.08);box-shadow:0 0 15px rgba(245,199,94,.4);  
+}  
+.music-details{display:flex;flex-direction:column;gap:5px;min-width:105px}  
+.music-title{color:var(--gold);font-size:12px;font-weight:bold}  
+.music-status{color:#a9b9c8;font-size:10px}  
+.volume-control{width:75px;accent-color:var(--gold);cursor:pointer}  
+.music-playing{animation:musicGlow 1.8s infinite alternate}  
+@keyframes musicGlow{  
+ from{box-shadow:0 0 5px rgba(245,199,94,.2)}  
+ to{box-shadow:0 0 17px rgba(245,199,94,.65)}  
+}  
+@media(max-width:500px){  
+ nav{gap:6px}  
+ nav a{padding:8px 9px;font-size:12px}  
+ main{padding:12px}  
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}  
+ .card img{height:115px}  
+ h2{font-size:22px}  
+ .banner{max-height:300px}  
+ .music-player{right:10px;bottom:10px;gap:7px;padding:8px}  
+ .music-button{width:40px;height:40px}  
+ .music-details{min-width:90px}  
+ .volume-control{width:58px}  
+}  
+</style>  </head>  <body>  
+<header>  
+ <img class="banner" src="Recursos%20Variados/banner1.png" alt="Banner de Blox Fruits">  
+</header>  <nav>  
+ <a href="#frutas">🍈 Frutas</a>  
+ <a href="#espadas">⚔️ Espadas</a>  
+ <a href="#islas">🏝️ Islas</a>  
+ <a href="#jefes">👹 Jefes</a>  
+ <a href="#razas">🧬 Razas</a>  
+</nav>  <!-- REPRODUCTOR -->  <div class="music-player" id="musicPlayer">  
+ <button class="music-button" id="musicButton" aria-label="Reproducir música">▶</button>  
+ <div class="music-details">  
+  <span class="music-title">🎵 EXPLORER</span>  
+  <span class="music-status" id="musicStatus">Música pausada</span>  
+  <input class="volume-control" id="volumeControl" type="range"  
+   min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">  
+ </div>  
+ <audio id="backgroundMusic" loop preload="none">  
+  <source src="Recursos%20Variados/Explorer.mp3" type="audio/mpeg">  
+  Tu navegador no puede reproducir este audio.  
+ </audio>  
+</div>  <main>  
+<section id="frutas">  
+ <div class="section-heading">  
+  <div class="section-icon">🍈</div>  
+  <h2>FRUTAS DEL DIABLO</h2>  
+ </div>  
+ <div class="section-line"></div>  
+ <p class="intro">Descubre los poderes que esconden las frutas. Selecciona una para consultar su ficha.</p>  
+ <input class="search-box" id="buscarFrutas" placeholder="🔎 Buscar una fruta...">  
+ <div class="grid" id="frutasGrid"></div>  
+</section>  <section id="espadas">  
+ <div class="section-heading">  
+  <div class="section-icon">⚔️</div>  
+  <h2>ARSENAL DE ESPADAS</h2>  
+ </div>  
+ <div class="section-line"></div>  
+ <p class="intro">Armas legendarias, espadas poderosas y tesoros de grandes guerreros.</p>  
+ <input class="search-box" id="buscarEspadas" placeholder="🔎 Buscar una espada...">  
+ <div class="grid" id="espadasGrid"></div>  
+</section>  <section id="islas">  
+ <div class="section-heading">  
+  <div class="section-icon">🏝️</div>  
+  <h2>MAPAS Y MARES</h2>  
+ </div>  
+ <div class="section-line"></div>  
+ <p class="intro">Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.</p>  
+ <div class="sea-grid">  
+  <div class="sea-card">  
+   <h3>🌊 PRIMER MAR</h3>  
+   <img src="Recursos%20Variados/Sea_1.png" alt="Mapa del Primer Mar">  
+  </div>  
+  <div class="sea-card">  
+   <h3>🌊 SEGUNDO MAR</h3>  
+   <img src="Recursos%20Variados/Sea_2.png" alt="Mapa del Segundo Mar">  
+  </div>  
+  <div class="sea-card">  
+   <h3>🌊 TERCER MAR</h3>  
+   <img src="Recursos%20Variados/Sea_3.png" alt="Mapa del Tercer Mar">  
+  </div>  
+ </div>  
+</section>  <section id="jefes">  
+ <div class="section-heading">  
+  <div class="section-icon">👹</div>  
+  <h2>JEFES Y ENEMIGOS</h2>  
+ </div>  
+ <div class="section-line"></div>  
+ <p class="intro">Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.</p>  
+ <div class="placeholder">  
+  <h3>⚔️ Jefes del Primer Mar</h3>  
+  <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>  
+ </div>  
+ <div class="placeholder">  
+  <h3>⚔️ Jefes del Segundo Mar</h3>  
+  <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>  
+ </div>  
+ <div class="placeholder">  
+  <h3>⚔️ Jefes del Tercer Mar</h3>  
+  <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>  
+ </div>  
+</section>  <section id="razas">  
+ <div class="section-heading">  
+  <div class="section-icon">🧬</div>  
+  <h2>RAZAS</h2>  
+ </div>  
+ <div class="section-line"></div>  
+ <p class="intro">Cada raza posee características y habilidades especiales.</p>  
+ <div class="grid">  
+  <details class="card">  
+   <summary><span>Humano</span></summary>  
+   <div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div>  
+  </details>  
+  <details class="card">  
+   <summary><span>Visón</span></summary>  
+   <div class="info">Raza conocida por su velocidad y movilidad.</div>  
+  </details>  
+  <details class="card">  
+   <summary><span>Hombre Pez</span></summary>  
+   <div class="info">Raza relacionada con el agua y la resistencia.</div>  
+  </details>  
+  <details class="card">  
+   <summary><span>Ángel</span></summary>  
+   <div class="info">Raza con habilidades especiales relacionadas con el cielo.</div>  
+  </details>  
+  <details class="card">  
+   <summary><span>Ghoul</span></summary>  
+   <div class="info">Raza con habilidades especiales de combate y recuperación.</div>  
+  </details>  
+  <details class="card">  
+   <summary><span>Cyborg</span></summary>  
+   <div class="info">Raza con habilidades tecnológicas y energía.</div>  
+  </details>  
+  <details class="card">  
+   <summary><span>Draco</span></summary>  
+   <div class="info">Raza con habilidades especiales relacionadas con los dragones.</div>  
+  </details>  
+ </div>  
+</section>  
+</main>  <footer>  
+ <div class="footer-logo">🏴‍☠️</div>  
+ <strong>BLOX FRUITS WIKI</strong>  
+ <p>Una aventura, tres mares y un mundo lleno de tesoros.</p>  
+ <p>✦ La aventura nunca termina ✦</p>  
+</footer>  <script>  
+const frutas = [  
+["Cohete","Rocket_Fruit.png"],  
+["Giro","Spin_Fruit.png"],  
+["Cuchilla","Blade_Fruit.png"],  
+["Resorte","Spring_Fruit.png"],  
+["Bomba","Bomb_Fruit.png"],  
+["Humo","Smoke_Fruit.png"],  
+["Púa","Spike_Fruit.png"],  
+["Llama","Flame_Fruit.png"],  
+["Hielo","Ice_Fruit.png"],  
+["Arena","Sand_Fruit.png"],  
+["Oscuridad","Dark_Fruit.png"],  
+["Águila","Eagle_Fruit.png"],  
+["Diamante","Diamond_Fruit.png"],  
+["Luz","Light_Fruit.png"],  
+["Goma","Rubber_Fruit.png"],  
+["Fantasma","Ghost_Fruit.png"],  
+["Magma","Magma_Fruit.png"],  
+["Terremoto","Quake_Fruit.png"],  
+["Buda","Buddha_Fruit.png"],  
+["Amor","Love_Fruit.png"],  
+["Creación","Creation_Fruit.png"],  
+["Araña","Spider_Fruit.png"],  
+["Sonido","Sound_Fruit.png"],  
+["Fénix","Phoenix_Fruit.png"],  
+["Portal","Portal_Fruit.png"],  
+["Relámpago","Lightning_Fruit.png"],  
+["Dolor","Pain_Fruit.png"],  
+["Ventisca","Blizzard_Fruit.png"],  
+["Gravedad","Gravity_Fruit.png"],  
+["Mamut","Mammoth_Fruit.png"],  
+["T-Rex","T-Rex_Fruit.png"],  
+["Masa","Dough_Fruit.png"],  
+["Sombra","Shadow_Fruit.png"],  
+["Veneno","Venom_Fruit.png"],  
+["Gas","Gas_Fruit.png"],  
+["Espíritu","Spirit_Fruit.png"],  
+["Tigre","Tiger_Fruit.png"],  
+["Yeti","Yeti_Fruit.png"],  
+["Imán","Magnet_Fruit.png"],  
+["Kitsune","Kitsune_Fruit.png"],  
+["Control","Control_Fruit.png"],  
+["Dragón Oeste","Dragon_West.png"],  
+["Dragón Este","Dragon_East.png"]  
+];  
+  
+const espadas = [  
+["Bisento","Bisento_Sword.png"],  
+["Buddy Sword","Buddy_Sword.png"],  
+["Canvander","Canvander.png"],  
+["Katana Maldita Doble","Cursed_Dual_Katana_Sword.png"],  
+["Cutlass","Cutlass_Sword.png"],  
+["Dark Blade","Dark_Blade_Sword.png"],  
+["Dark Dagger","Dark_Dagger_Sword.png"],  
+["Tridente Dragón","Dragon_Trident_Sword.png"],  
+["Dragonheart","Dragonheart_Sword.png"],  
+["Katana Doble","Dual_Katana_Sword.png"],  
+["Hoja de Doble Cabeza","Dual-Headed_Blade_Sword.png"],  
+["Trofeo de Pesca","Fishing_Trophy_Sword.png"],  
+["Mayal","Flail_Sword.png"],  
+["Lámpara Fox","Fox_Lamp_Sword.png"],  
+["Hoja de Gravedad","Gravity_Blade_Sword.png"],  
+["Guadaña Sagrada","Hallow_Scythe_Sword.png"],  
+["Maza de Hierro","Iron_Mace_Sword.png"],  
+["Katana","Katana_Sword.png"],  
+["Koko","Koko_Sword.png"],  
+["Espada Larga","Longsword_Sword.png"],  
+["Hoja de Medianoche","Midnight_Blade_Sword.png"],  
+["Oroshi","Oroshi_Sword.png"],  
+["Tubo","Pipe_Sword.png"],  
+["Pole Primera Forma","Pole_281st_Form29.png"],  
+["Pole Segunda Forma","Pole_282nd_Form29_Sword.png"],  
+["Rengoku","Rengoku_Sword.png"],  
+["Sable","Saber_Sword.png"],  
+["Shisui","Shisui.png"],  
+["Ancla Tiburón","Shark_Anchor_Sword.png"],  
+["Sierra Tiburón","Shark_Saw_Sword.png"],  
+["Bastón del Alma","Soul_Cane_Sword.png"],  
+["Tridente con Púas","Spikey_Trident_Sword.png"],  
+["Tridente","Trident_Sword.png"],  
+["Triple Dark Blade","Triple_Dark_Blade_Sword.png"],  
+["Katana Triple","Triple_Katana_Sword.png"],  
+["Katana Triple Verdadera","True_Triple_Katana_Sword.png"],  
+["Tushita","Tushita_Sword.png"],  
+["Ganchos Gemelos","Twin_Hooks_Sword.png"],  
+["Espada del Guardián","Wardens_Sword_Sword.png"],  
+["Yama","Yama_Sword.png"]  
+];  
+  
+function crearTarjetas(datos,carpeta,contenedor,tipo){  
+ const grid=document.getElementById(contenedor);  
+ datos.forEach(item=>{  
+  const nombre=item[0];  
+  const archivo=item[1];  
+  
+  const ficha=document.createElement("details");  
+  ficha.className="card";  
+  
+  const resumen=document.createElement("summary");  
+  const imagen=document.createElement("img");  
+  imagen.src=carpeta+"/"+archivo;  
+  imagen.alt=nombre;  
+  imagen.loading="lazy";  
+  imagen.onerror=function(){this.style.display="none"};  
+  
+  const texto=document.createElement("span");  
+  texto.textContent=nombre;  
+  
+  resumen.appendChild(imagen);  
+  resumen.appendChild(texto);  
+  
+  const info=document.createElement("div");  
+  info.className="info";  
+  info.innerHTML="<strong>"+tipo+":</strong> "+nombre+  
+  "<br><strong>Archivo:</strong> "+archivo;  
+  
+  ficha.appendChild(resumen);  
+  ficha.appendChild(info);  
+  grid.appendChild(ficha);  
+ });  
+}  
+  
+crearTarjetas(frutas,"images","frutasGrid","Fruta");  
+crearTarjetas(espadas,"Swords","espadasGrid","Espada");  
+  
+function configurarBusqueda(inputId,gridId){  
+ const input=document.getElementById(inputId);  
+ const grid=document.getElementById(gridId);  
+  
+ input.addEventListener("input",function(){  
+  const busqueda=this.value.toLowerCase().trim();  
+  grid.querySelectorAll(".card").forEach(card=>{  
+   const nombre=card.querySelector("summary").textContent.toLowerCase();  
+   card.classList.toggle("hidden",!nombre.includes(busqueda));  
+  });  
+ });  
+}  
+  
+configurarBusqueda("buscarFrutas","frutasGrid");  
+configurarBusqueda("buscarEspadas","espadasGrid");  
+  
+/* CONTROL DE MUSICA */  
+const musica=document.getElementById("backgroundMusic");  
+const botonMusica=document.getElementById("musicButton");  
+const estadoMusica=document.getElementById("musicStatus");  
+const controlVolumen=document.getElementById("volumeControl");  
+const reproductor=document.getElementById("musicPlayer");  
+  
+musica.volume=0.5;  
+musica.loop=true;  
+  
+botonMusica.addEventListener("click",async()=>{  
+ if(musica.paused){  
+  try{  
+   await musica.play();  
+   botonMusica.textContent="Ⅱ";  
+   botonMusica.setAttribute("aria-label","Pausar música");  
+   estadoMusica.textContent="Reproduciendo...";  
+   reproductor.classList.add("music-playing");  
+  }catch(error){  
+   estadoMusica.textContent="No se pudo cargar el audio";  
+   console.error("Error al reproducir Explorer.mp3:",error);  
+  }  
+ }else{  
+  musica.pause();  
+  botonMusica.textContent="▶";  
+  botonMusica.setAttribute("aria-label","Reproducir música");  
+  estadoMusica.textContent="Música pausada";  
+  reproductor.classList.remove("music-playing");  
+ }  
+});  
+  
+controlVolumen.addEventListener("input",()=>{  
+ musica.volume=Number(controlVolumen.value);  
+});  
+  
+musica.addEventListener("error",()=>{  
+ estadoMusica.textContent="No se encontró Explorer.mp3";  
+});  
+</script>  </body>  
+</html>  
+Así?
