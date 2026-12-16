@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="UksMzZOettiicvS0t0nbTQO3rscxeRPt-SpQRw0lrqc">
 <title>Blox Fruits - Enciclopedia Pirata</title>
+<meta name="description" content="Explora la enciclopedia de Blox Fruits: frutas, espadas, mapas, mares y razas.">
+<meta name="theme-color" content="#081522">
 
 <style>
 *{box-sizing:border-box}
@@ -65,18 +67,6 @@ body{
  color:var(--muted);
  font-size:14px;
  line-height:1.6;
-}
-.captcha-container{
- display:flex;
- justify-content:center;
- align-items:center;
- margin:20px 0;
- min-height:80px;
-}
-#captcha{
- min-height:78px;
- display:flex;
- justify-content:center;
 }
 .gate-button{
  width:100%;
@@ -302,7 +292,6 @@ footer p{
  line-height:1.7;
 }
 .hidden{display:none!important}
-
 .music-player{
  position:fixed;
  right:18px;
@@ -356,64 +345,38 @@ footer p{
 }
 @media(max-width:500px){
  nav{gap:6px}
- nav a{
-  padding:8px 9px;
-  font-size:12px;
- }
+ nav a{padding:8px 9px;font-size:12px}
  main{padding:12px}
- .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .card img{height:115px}
  h2{font-size:22px}
  .banner{max-height:300px}
- .music-player{
-  right:10px;
-  bottom:10px;
-  gap:7px;
-  padding:8px;
- }
- .music-button{
-  width:40px;
-  height:40px;
- }
+ .music-player{right:10px;bottom:10px;gap:7px;padding:8px}
+ .music-button{width:40px;height:40px}
  .music-details{min-width:90px}
  .volume-control{width:58px}
  .gate-box{padding:20px}
 }
 </style>
+
+<script src="https://www.google.com/recaptcha/api.js?render=6Le3YUkuAAAAAEBxOmO8GBZOEUDVAJhuwKz4wp5w"></script>
 </head>
 
 <body>
 
-<!-- PANTALLA DE VERIFICACION -->
 <div class="gate" id="gate">
  <div class="gate-box">
   <img class="gate-banner" src="Recursos%20Variados/banner1.png" alt="Blox Fruits Wiki">
-
   <h1 class="gate-title">🏴‍☠️ BLOX FRUITS WIKI</h1>
-
   <p class="gate-description">
    ¡Bienvenido, pirata!<br>
-   Completa la verificación para entrar a nuestra enciclopedia.
+   Pulsa el botón para completar la verificación y entrar a nuestra enciclopedia.
   </p>
-
-  <div class="captcha-container">
-   <div id="captcha"></div>
-  </div>
-
-  <button class="gate-button" id="enterButton" disabled>
-   ENTRAR A LA WIKI
-  </button>
-
-  <div class="gate-status" id="gateStatus">
-   Cargando verificación de Google...
-  </div>
+  <button class="gate-button" id="enterButton">ENTRAR A LA WIKI</button>
+  <div class="gate-status" id="gateStatus">Preparando verificación de Google...</div>
  </div>
 </div>
 
-<!-- CONTENIDO DE LA WIKI -->
 <div id="siteContent" hidden>
 
 <header>
@@ -428,25 +391,13 @@ footer p{
  <a href="#razas">🧬 Razas</a>
 </nav>
 
-<!-- REPRODUCTOR -->
 <div class="music-player" id="musicPlayer">
  <button class="music-button" id="musicButton" aria-label="Reproducir música">▶</button>
-
  <div class="music-details">
   <span class="music-title">🎵 EXPLORER</span>
   <span class="music-status" id="musicStatus">Música pausada</span>
-
-  <input
-   class="volume-control"
-   id="volumeControl"
-   type="range"
-   min="0"
-   max="1"
-   step="0.01"
-   value="0.5"
-   aria-label="Volumen">
+  <input class="volume-control" id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
  </div>
-
  <audio id="backgroundMusic" loop preload="none">
   <source src="Recursos%20Variados/Explorer.mp3" type="audio/mpeg">
  </audio>
@@ -454,154 +405,87 @@ footer p{
 
 <main>
 
-<!-- FRUTAS -->
 <section id="frutas">
  <div class="section-heading">
   <div class="section-icon">🍈</div>
   <h2>FRUTAS DEL DIABLO</h2>
  </div>
-
  <div class="section-line"></div>
-
- <p class="intro">
-  Descubre los poderes que esconden las frutas. Selecciona una para consultar su ficha.
- </p>
-
- <input class="search-box" id="buscarFrutas" placeholder="🔎 Buscar una fruta...">
-
+ <p class="intro">Descubre los poderes que esconden las frutas. Selecciona una para consultar su ficha.</p>
+ <input class="search-box" id="buscarFrutas" placeholder="🔎 Buscar una fruta..." aria-label="Buscar frutas">
  <div class="grid" id="frutasGrid"></div>
 </section>
 
-<!-- ESPADAS -->
 <section id="espadas">
  <div class="section-heading">
   <div class="section-icon">⚔️</div>
   <h2>ARSENAL DE ESPADAS</h2>
  </div>
-
  <div class="section-line"></div>
-
- <p class="intro">
-  Armas legendarias, espadas poderosas y tesoros de grandes guerreros.
- </p>
-
- <input class="search-box" id="buscarEspadas" placeholder="🔎 Buscar una espada...">
-
+ <p class="intro">Armas legendarias, espadas poderosas y tesoros de grandes guerreros.</p>
+ <input class="search-box" id="buscarEspadas" placeholder="🔎 Buscar una espada..." aria-label="Buscar espadas">
  <div class="grid" id="espadasGrid"></div>
 </section>
 
-<!-- MAPAS -->
 <section id="islas">
  <div class="section-heading">
   <div class="section-icon">🏝️</div>
   <h2>MAPAS Y MARES</h2>
  </div>
-
  <div class="section-line"></div>
-
- <p class="intro">
-  Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.
- </p>
-
+ <p class="intro">Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.</p>
  <div class="sea-grid">
-
   <div class="sea-card">
    <h3>🌊 PRIMER MAR</h3>
-   <img src="Recursos%20Variados/Sea_1.png" alt="Mapa del Primer Mar">
+   <img src="Recursos%20Variados/Sea_1.png" alt="Mapa del Primer Mar" loading="lazy">
   </div>
-
   <div class="sea-card">
    <h3>🌊 SEGUNDO MAR</h3>
-   <img src="Recursos%20Variados/Sea_2.png" alt="Mapa del Segundo Mar">
+   <img src="Recursos%20Variados/Sea_2.png" alt="Mapa del Segundo Mar" loading="lazy">
   </div>
-
   <div class="sea-card">
    <h3>🌊 TERCER MAR</h3>
-   <img src="Recursos%20Variados/Sea_3.png" alt="Mapa del Tercer Mar">
+   <img src="Recursos%20Variados/Sea_3.png" alt="Mapa del Tercer Mar" loading="lazy">
   </div>
-
  </div>
 </section>
 
-<!-- JEFES -->
 <section id="jefes">
  <div class="section-heading">
   <div class="section-icon">👹</div>
   <h2>JEFES Y ENEMIGOS</h2>
  </div>
-
  <div class="section-line"></div>
-
- <p class="intro">
-  Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.
- </p>
-
+ <p class="intro">Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.</p>
  <div class="placeholder">
   <h3>⚔️ Jefes del Primer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
-
  <div class="placeholder">
   <h3>⚔️ Jefes del Segundo Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
-
  <div class="placeholder">
   <h3>⚔️ Jefes del Tercer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
 </section>
 
-<!-- RAZAS -->
 <section id="razas">
  <div class="section-heading">
   <div class="section-icon">🧬</div>
   <h2>RAZAS</h2>
  </div>
-
  <div class="section-line"></div>
-
- <p class="intro">
-  Cada raza posee características y habilidades especiales.
- </p>
-
+ <p class="intro">Cada raza posee características y habilidades especiales.</p>
  <div class="grid">
-
-  <details class="card">
-   <summary><span>Humano</span></summary>
-   <div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Visón</span></summary>
-   <div class="info">Raza conocida por su velocidad y movilidad.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Hombre Pez</span></summary>
-   <div class="info">Raza relacionada con el agua y la resistencia.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Ángel</span></summary>
-   <div class="info">Raza con habilidades especiales relacionadas con el cielo.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Ghoul</span></summary>
-   <div class="info">Raza con habilidades especiales de combate y recuperación.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Cyborg</span></summary>
-   <div class="info">Raza con habilidades tecnológicas y energía.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Draco</span></summary>
-   <div class="info">Raza con habilidades especiales relacionadas con los dragones.</div>
-  </details>
-
+  <details class="card"><summary><span>Humano</span></summary><div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div></details>
+  <details class="card"><summary><span>Visón</span></summary><div class="info">Raza conocida por su velocidad y movilidad.</div></details>
+  <details class="card"><summary><span>Hombre Pez</span></summary><div class="info">Raza relacionada con el agua y la resistencia.</div></details>
+  <details class="card"><summary><span>Ángel</span></summary><div class="info">Raza con habilidades especiales relacionadas con el cielo.</div></details>
+  <details class="card"><summary><span>Ghoul</span></summary><div class="info">Raza con habilidades especiales de combate y recuperación.</div></details>
+  <details class="card"><summary><span>Cyborg</span></summary><div class="info">Raza con habilidades tecnológicas y energía.</div></details>
+  <details class="card"><summary><span>Draco</span></summary><div class="info">Raza con habilidades especiales relacionadas con los dragones.</div></details>
  </div>
 </section>
 
@@ -613,19 +497,14 @@ footer p{
  <p>Una aventura, tres mares y un mundo lleno de tesoros.</p>
  <p>✦ La aventura nunca termina ✦</p>
 </footer>
-
 </div>
 
 <script>
-/* =================================
-   CONFIGURACION DEL CAPTCHA
-================================= */
+"use strict";
 
-const SITE_KEY = "6LeISkkuAAAAALv44wHlSPfDOkdCKSrM2tu6kgee";
+/* CONFIGURACIÓN DE RECAPTCHA V3 */
+const SITE_KEY = "6Le3YUkuAAAAAEBxOmO8GBZOEUDVAJhuwKz4wp5w";
 const VERIFY_URL = "https://blox-fruits-verification.ivoy9346.workers.dev/";
-
-let captchaToken = "";
-let captchaWidget = null;
 
 const gate = document.getElementById("gate");
 const siteContent = document.getElementById("siteContent");
@@ -637,155 +516,58 @@ function mostrarEstado(mensaje,tipo=""){
  gateStatus.className = "gate-status " + tipo;
 }
 
-/* GOOGLE LLAMA ESTA FUNCION CUANDO CARGA */
-window.onRecaptchaLoad = function(){
+enterButton.addEventListener("click",async()=>{
+ enterButton.disabled = true;
+ mostrarEstado("Verificando con Google...");
 
  try{
-
   if(!window.grecaptcha){
-   mostrarEstado("Google cargó, pero reCAPTCHA no está disponible.","error");
-   return;
+   throw new Error("Google reCAPTCHA no pudo cargarse. Comprueba tu conexión.");
   }
 
-  if(captchaWidget !== null) return;
-
-  captchaWidget = window.grecaptcha.render("captcha",{
-   sitekey:SITE_KEY,
-   theme:"light",
-
-   callback:function(token){
-    captchaToken = token;
-    enterButton.disabled = false;
-    mostrarEstado("Verificación completada. Ya puedes entrar.","success");
-   },
-
-   "expired-callback":function(){
-    captchaToken = "";
-    enterButton.disabled = true;
-    mostrarEstado("La verificación expiró. Complétala otra vez.","error");
-   },
-
-   "error-callback":function(){
-    captchaToken = "";
-    enterButton.disabled = true;
-    mostrarEstado("Google no pudo mostrar el CAPTCHA. Revisa tu conexión.","error");
-   }
+  const token = await new Promise((resolve,reject)=>{
+   window.grecaptcha.ready(async()=>{
+    try{
+     const resultado = await window.grecaptcha.execute(SITE_KEY,{action:"enter"});
+     resolve(resultado);
+    }catch(error){
+     reject(error);
+    }
+   });
   });
 
-  mostrarEstado("Completa la verificación de Google.");
+  if(!token) throw new Error("Google no generó el token de verificación.");
 
- }catch(error){
-
-  console.error("Error reCAPTCHA:",error);
-
-  mostrarEstado(
-   "Error al iniciar CAPTCHA: "+error.message,
-   "error"
-  );
-
- }
-
-};
-
-/* DETECTAR ERRORES DE CARGA */
-window.addEventListener("error",function(event){
-
- if(
-  event.target &&
-  event.target.src &&
-  event.target.src.includes("recaptcha")
- ){
-
-  mostrarEstado(
-   "No se pudo cargar Google CAPTCHA. Comprueba tu conexión o configuración.",
-   "error"
-  );
-
- }
-
-},true);
-
-/* =================================
-   VALIDACION CON CLOUDFLARE
-================================= */
-
-enterButton.addEventListener("click",async function(){
-
- if(!captchaToken){
-  mostrarEstado("Primero completa el CAPTCHA.","error");
-  return;
- }
-
- enterButton.disabled = true;
- mostrarEstado("Comprobando con Google...");
-
- try{
+  mostrarEstado("Comprobando la verificación con el servidor...");
 
   const response = await fetch(VERIFY_URL,{
    method:"POST",
-   headers:{
-    "Content-Type":"application/json"
-   },
-   body:JSON.stringify({
-    token:captchaToken
-   })
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({token:token})
   });
 
   if(!response.ok){
-   throw new Error("Error del servidor: "+response.status);
+   throw new Error("El servidor respondió con el error "+response.status+".");
   }
 
   const result = await response.json();
 
   if(result.success === true){
-
-   mostrarEstado(
-    "¡Verificación correcta! Bienvenido, pirata.",
-    "success"
-   );
-
+   mostrarEstado("¡Verificación correcta! Bienvenido, pirata.","success");
    gate.style.display = "none";
    siteContent.hidden = false;
-
   }else{
-
-   captchaToken = "";
-
-   mostrarEstado(
-    "Google no pudo verificarte. Inténtalo otra vez.",
-    "error"
-   );
-
-   window.grecaptcha.reset(captchaWidget);
-   enterButton.disabled = true;
-
+   throw new Error("Google no pudo validar la verificación. Inténtalo otra vez.");
   }
 
  }catch(error){
-
-  console.error(error);
-
-  captchaToken = "";
-
-  mostrarEstado(
-   "No pudimos conectar con el servidor. Inténtalo otra vez.",
-   "error"
-  );
-
-  if(window.grecaptcha && captchaWidget !== null){
-   window.grecaptcha.reset(captchaWidget);
-  }
-
-  enterButton.disabled = true;
-
+  console.error("Error de verificación:",error);
+  mostrarEstado(error.message || "No pudimos completar la verificación. Inténtalo otra vez.","error");
+  enterButton.disabled = false;
  }
-
 });
 
-/* =================================
-   LISTA DE FRUTAS
-================================= */
-
+/* LISTA DE FRUTAS */
 const frutas = [
 ["Cohete","Rocket_Fruit.png"],
 ["Giro","Spin_Fruit.png"],
@@ -832,10 +614,7 @@ const frutas = [
 ["Dragón Este","Dragon_East.png"]
 ];
 
-/* =================================
-   LISTA DE ESPADAS
-================================= */
-
+/* LISTA DE ESPADAS */
 const espadas = [
 ["Bisento","Bisento_Sword.png"],
 ["Buddy Sword","Buddy_Sword.png"],
@@ -879,36 +658,28 @@ const espadas = [
 ["Yama","Yama_Sword.png"]
 ];
 
-/* =================================
-   GENERADOR DE TARJETAS
-================================= */
-
+/* GENERADOR DE TARJETAS */
 function crearTarjetas(datos,carpeta,contenedor){
-
  const grid = document.getElementById(contenedor);
+ grid.innerHTML = "";
 
  datos.forEach(item=>{
-
   const ficha = document.createElement("details");
   ficha.className = "card";
 
   const resumen = document.createElement("summary");
-
   const imagen = document.createElement("img");
-  imagen.src = carpeta+"/"+item[1];
+
+  imagen.src = carpeta + "/" + item[1];
   imagen.alt = item[0];
   imagen.loading = "lazy";
-
-  imagen.onerror = function(){
-   this.style.display = "none";
-  };
+  imagen.onerror = function(){this.style.display="none";};
 
   const texto = document.createElement("span");
   texto.textContent = item[0];
 
   resumen.appendChild(imagen);
   resumen.appendChild(texto);
-
   ficha.appendChild(resumen);
 
   const info = document.createElement("div");
@@ -917,4 +688,61 @@ function crearTarjetas(datos,carpeta,contenedor){
   const nombre = document.createElement("strong");
   nombre.textContent = item[0];
 
-  const descripcion = document.creat
+  const descripcion = document.createElement("p");
+  descripcion.textContent = "Consulta esta ficha para conocer más sobre " + item[0] + " en Blox Fruits.";
+
+  info.appendChild(nombre);
+  info.appendChild(descripcion);
+  ficha.appendChild(info);
+  grid.appendChild(ficha);
+ });
+}
+
+/* MOSTRAR FRUTAS Y ESPADAS */
+crearTarjetas(frutas,"images","frutasGrid");
+crearTarjetas(espadas,"Swords","espadasGrid");
+
+/* BUSCADORES */
+function configurarBuscador(inputId,gridId){
+ const input = document.getElementById(inputId);
+ const grid = document.getElementById(gridId);
+
+ input.addEventListener("input",()=>{
+  const consulta = input.value.trim().toLowerCase();
+
+  grid.querySelectorAll(".card").forEach(tarjeta=>{
+   const nombre = tarjeta.querySelector("summary span").textContent.toLowerCase();
+   tarjeta.classList.toggle("hidden",!nombre.includes(consulta));
+  });
+ });
+}
+
+configurarBuscador("buscarFrutas","frutasGrid");
+configurarBuscador("buscarEspadas","espadasGrid");
+
+/* REPRODUCTOR DE MÚSICA */
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+const musicPlayer = document.getElementById("musicPlayer");
+const volumeControl = document.getElementById("volumeControl");
+
+music.volume = Number(volumeControl.value);
+
+musicButton.addEventListener("click",async()=>{
+ if(music.paused){
+  try{
+   await music.play();
+   musicButton.textContent = "Ⅱ";
+   musicButton.setAttribute("aria-label","Pausar música");
+   musicStatus.textContent = "Reproduciendo";
+   musicPlayer.classList.add("music-playing");
+  }catch(error){
+   musicStatus.textContent = "No se pudo reproducir";
+   console.error("Error de música:",error);
+  }
+ }else{
+  music.pause();
+  musicButton.textContent = "▶";
+  musicButton.setAttribute("aria-label","Reproducir música");
+  musicStatus.t
