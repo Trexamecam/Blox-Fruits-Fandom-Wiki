@@ -9,284 +9,158 @@
 
 <style>
 *{box-sizing:border-box}
-
 :root{
- --gold:#f5c75e;
- --gold2:#c58b27;
- --blue:#102b43;
- --panel:#142437;
- --text:#f4f1e9;
- --muted:#a9b9c8;
+ --gold:#f5c75e;--gold2:#c58b27;
+ --text:#f4f1e9;--muted:#a9b9c8;
 }
-
 html{scroll-behavior:smooth}
-
 body{
  margin:0;color:var(--text);font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 50% 0%,#244663 0%,transparent 48%),
- radial-gradient(ellipse at 0% 40%,#102d45 0%,transparent 40%),
+ background:radial-gradient(ellipse at 50% 0%,#244663,transparent 48%),
  linear-gradient(180deg,#081522,#0b1725 45%,#080f19);
  min-height:100vh;overflow-x:hidden;
 }
-
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- opacity:.18;
- background-image:
- radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(2px 2px at 100px 90px,#e8c66c,transparent),
- radial-gradient(1px 1px at 180px 160px,#fff,transparent);
- background-size:220px 200px;
-}
-
-/* PANTALLA DE BIENVENIDA */
 .gate{
  position:fixed;inset:0;z-index:1000;
  display:flex;align-items:center;justify-content:center;
  padding:20px;overflow-y:auto;
- background:
- radial-gradient(ellipse at 50% 0%,#244663 0%,transparent 60%),
+ background:radial-gradient(ellipse at 50% 0%,#244663,transparent 60%),
  linear-gradient(180deg,#081522,#0b1725);
 }
-
 .gate-box{
- width:100%;max-width:460px;padding:25px;
- text-align:center;
+ width:100%;max-width:460px;padding:25px;text-align:center;
  background:linear-gradient(145deg,#1c3449,#101f30);
- border:1px solid var(--gold2);
- border-radius:18px;
- box-shadow:0 15px 50px rgba(0,0,0,.6);
+ border:1px solid var(--gold2);border-radius:18px;
+ box-shadow:0 15px 50px #0009;
 }
-
 .gate-banner{
  width:100%;max-height:160px;object-fit:cover;
  border-radius:10px;border:1px solid #66502b;
 }
-
-.gate-title{
- color:var(--gold);font-size:25px;
- margin:18px 0 10px;letter-spacing:1px;
-}
-
-.gate-description{
- color:var(--muted);font-size:14px;line-height:1.6;
- margin-bottom:20px;
-}
-
+.gate-title{color:var(--gold);font-size:25px;margin:18px 0 10px}
+.gate-description{color:var(--muted);font-size:14px;line-height:1.6}
 .captcha-container{
  display:flex;justify-content:center;align-items:center;
- margin:20px 0;min-height:78px;
+ margin:20px 0;min-height:80px;
 }
-
-#captcha{
- min-height:78px;
- display:flex;justify-content:center;
-}
-
+#captcha{min-height:78px;display:flex;justify-content:center}
 .gate-button{
- width:100%;padding:14px;
- border:0;border-radius:9px;
+ width:100%;padding:14px;border:0;border-radius:9px;
  background:linear-gradient(145deg,#f5c75e,#c58b27);
- color:#172333;font-size:15px;font-weight:bold;
- cursor:pointer;
+ color:#172333;font-size:15px;font-weight:bold;cursor:pointer;
 }
-
-.gate-button:disabled{
- opacity:.45;cursor:not-allowed;
-}
-
-.gate-status{
- min-height:22px;margin-top:14px;
- color:var(--muted);font-size:13px;
- line-height:1.5;
-}
-
+.gate-button:disabled{opacity:.45;cursor:not-allowed}
+.gate-status{min-height:22px;margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
 .gate-status.error{color:#ff8888}
 .gate-status.success{color:#8de3a3}
-
 #siteContent[hidden]{display:none!important}
-
 header{
- min-height:0;position:relative;padding:0;overflow:hidden;
+ position:relative;padding:0;overflow:hidden;
  background:#081522;border-bottom:2px solid var(--gold2);
 }
-
-.banner{
- display:block;width:100%;height:auto;max-height:440px;
- object-fit:cover;object-position:center;
-}
-
+.banner{display:block;width:100%;height:auto;max-height:440px;object-fit:cover}
 nav{
  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
- padding:13px 8px;background:rgba(8,20,33,.95);
- border-bottom:1px solid rgba(245,199,94,.35);
+ padding:13px 8px;background:#081421f2;
+ border-bottom:1px solid #f5c75e59;
  position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
 }
-
 nav a{
  color:#e8d7a7;text-decoration:none;padding:10px 13px;
- border:1px solid rgba(197,139,39,.5);border-radius:7px;
- font-size:13px;font-weight:bold;transition:.25s;
+ border:1px solid #c58b2780;border-radius:7px;
+ font-size:13px;font-weight:bold;
 }
-
-nav a:hover{
- color:#111;background:var(--gold);
- box-shadow:0 0 16px rgba(245,199,94,.3);
-}
-
+nav a:hover{color:#111;background:var(--gold)}
 main{max-width:1250px;padding:15px;margin:auto}
-
 section{margin:42px 0 55px;scroll-margin-top:85px}
-
-.section-heading{
- display:flex;align-items:center;gap:12px;margin-bottom:12px;
-}
-
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .section-icon{
  width:46px;height:46px;display:grid;place-items:center;
  border:1px solid var(--gold2);border-radius:12px;
- background:linear-gradient(145deg,#263e51,#101e2d);
- font-size:23px;box-shadow:0 0 18px rgba(197,139,39,.12);
+ background:linear-gradient(145deg,#263e51,#101e2d);font-size:23px;
 }
-
-h2{
- color:var(--gold);font-size:25px;margin:0;letter-spacing:1px;
-}
-
-.section-line{
- height:2px;background:linear-gradient(90deg,var(--gold2),transparent);
- margin:12px 0 18px;
-}
-
-.intro{
- color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:18px;
-}
-
+h2{color:var(--gold);font-size:25px;margin:0;letter-spacing:1px}
+.section-line{height:2px;background:linear-gradient(90deg,var(--gold2),transparent);margin:12px 0 18px}
+.intro{color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:18px}
 .search-box{
  width:100%;padding:13px 15px;margin:0 0 18px;
  border:1px solid #476078;border-radius:10px;
  background:#0e1d2c;color:white;outline:none;font-size:14px;
 }
-
-.search-box:focus{
- border-color:var(--gold);box-shadow:0 0 12px rgba(245,199,94,.15);
-}
-
+.search-box:focus{border-color:var(--gold)}
 .grid{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:14px;
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;
 }
-
 .card{
  background:linear-gradient(145deg,#1c3449,#101f30);
  border:1px solid #344c61;border-radius:12px;overflow:hidden;
- transition:transform .25s,border-color .25s,box-shadow .25s;
- box-shadow:0 5px 15px rgba(0,0,0,.18);
+ box-shadow:0 5px 15px #0003;
 }
-
-.card:hover{
- transform:translateY(-5px);border-color:var(--gold);
- box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 12px rgba(245,199,94,.1);
-}
-
+.card:hover{border-color:var(--gold)}
 .card summary{
  cursor:pointer;list-style:none;text-align:center;padding:10px;
  color:#f5d98e;font-weight:bold;font-size:13px;
 }
-
 .card summary::-webkit-details-marker{display:none}
-
 .card img{
  width:100%;height:125px;object-fit:contain;padding:10px;
  background:linear-gradient(180deg,#0e1c2b,#172b3d);
 }
-
 .card summary span{display:block;padding:8px 2px 4px}
 .card[open]{border-color:var(--gold)}
-
 .info{
  padding:13px;border-top:1px solid #3d5265;color:#c6d2dc;
- font-size:13px;line-height:1.6;background:rgba(5,15,25,.35);
+ font-size:13px;line-height:1.6;background:#050f1959;
  overflow-wrap:anywhere;
 }
-
 .info strong{color:var(--gold)}
-
-.sea-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:18px;
-}
-
+.sea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .sea-card{
- position:relative;background:linear-gradient(145deg,#1d394f,#101e2e);
+ background:linear-gradient(145deg,#1d394f,#101e2e);
  border:1px solid var(--gold2);border-radius:14px;padding:15px;
  text-align:center;overflow:hidden;
- box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.25s;
 }
-
-.sea-card:hover{
- transform:translateY(-5px);box-shadow:0 0 22px rgba(245,199,94,.15);
-}
-
 .sea-card h3{color:var(--gold);letter-spacing:1px;margin:5px 0 14px}
-
 .sea-card img{
  width:100%;height:auto;max-height:350px;object-fit:contain;
  border-radius:8px;background:#091725;border:1px solid #344c61;
 }
-
 .placeholder{
  background:linear-gradient(145deg,#1b3449,#101e2d);
  border:1px solid #344c61;border-left:3px solid var(--gold2);
- border-radius:10px;padding:18px;margin:14px 0;
- color:#c6d2dc;line-height:1.6;
+ border-radius:10px;padding:18px;margin:14px 0;color:#c6d2dc;line-height:1.6;
 }
-
 .placeholder h3{color:var(--gold)}
-
 footer{
  margin-top:60px;padding:35px 15px;text-align:center;
  background:linear-gradient(180deg,#101f30,#07111c);
  border-top:2px solid var(--gold2);color:#9fb0bf;
 }
-
 .footer-logo{font-size:30px;margin-bottom:8px}
 footer strong{color:var(--gold);letter-spacing:2px}
 footer p{font-size:12px;line-height:1.7}
 .hidden{display:none!important}
-
-/* REPRODUCTOR DE MUSICA */
 .music-player{
  position:fixed;right:18px;bottom:18px;z-index:100;
  display:flex;align-items:center;gap:10px;padding:10px 13px;
  background:linear-gradient(145deg,#1d394f,#091725);
  border:1px solid var(--gold2);border-radius:16px;
- box-shadow:0 5px 25px rgba(0,0,0,.55);
+ box-shadow:0 5px 25px #0009;
 }
-
 .music-button{
  width:43px;height:43px;border:1px solid var(--gold);
  border-radius:50%;background:linear-gradient(145deg,#f5c75e,#c58b27);
  color:#172333;font-size:19px;cursor:pointer;font-weight:bold;
 }
-
-.music-button:hover{
- transform:scale(1.08);box-shadow:0 0 15px rgba(245,199,94,.4);
-}
-
 .music-details{display:flex;flex-direction:column;gap:5px;min-width:105px}
 .music-title{color:var(--gold);font-size:12px;font-weight:bold}
 .music-status{color:#a9b9c8;font-size:10px}
-.volume-control{width:75px;accent-color:var(--gold);cursor:pointer}
-
+.volume-control{width:75px;accent-color:var(--gold)}
 .music-playing{animation:musicGlow 1.8s infinite alternate}
-
 @keyframes musicGlow{
- from{box-shadow:0 0 5px rgba(245,199,94,.2)}
- to{box-shadow:0 0 17px rgba(245,199,94,.65)}
+ from{box-shadow:0 0 5px #f5c75e33}
+ to{box-shadow:0 0 17px #f5c75ea6}
 }
-
 @media(max-width:500px){
  nav{gap:6px}
  nav a{padding:8px 9px;font-size:12px}
@@ -309,12 +183,8 @@ footer p{font-size:12px;line-height:1.7}
 <!-- PANTALLA DE VERIFICACION -->
 <div class="gate" id="gate">
  <div class="gate-box">
-  <img class="gate-banner"
-   src="Recursos%20Variados/banner1.png"
-   alt="Blox Fruits Wiki">
-
+  <img class="gate-banner" src="Recursos%20Variados/banner1.png" alt="Blox Fruits Wiki">
   <h1 class="gate-title">🏴‍☠️ BLOX FRUITS WIKI</h1>
-
   <p class="gate-description">
    ¡Bienvenido, pirata!<br>
    Completa la verificación para entrar a nuestra enciclopedia.
@@ -327,7 +197,6 @@ footer p{font-size:12px;line-height:1.7}
   <button class="gate-button" id="enterButton" disabled>
    ENTRAR A LA WIKI
   </button>
-
   <div class="gate-status" id="gateStatus">
    Cargando verificación de Google...
   </div>
@@ -338,9 +207,7 @@ footer p{font-size:12px;line-height:1.7}
 <div id="siteContent" hidden>
 
 <header>
- <img class="banner"
-  src="Recursos%20Variados/banner1.png"
-  alt="Banner de Blox Fruits">
+ <img class="banner" src="Recursos%20Variados/banner1.png" alt="Banner de Blox Fruits">
 </header>
 
 <nav>
@@ -351,22 +218,15 @@ footer p{font-size:12px;line-height:1.7}
  <a href="#razas">🧬 Razas</a>
 </nav>
 
-<!-- REPRODUCTOR -->
 <div class="music-player" id="musicPlayer">
- <button class="music-button" id="musicButton"
-  aria-label="Reproducir música">▶</button>
-
+ <button class="music-button" id="musicButton" aria-label="Reproducir música">▶</button>
  <div class="music-details">
   <span class="music-title">🎵 EXPLORER</span>
   <span class="music-status" id="musicStatus">Música pausada</span>
-  <input class="volume-control" id="volumeControl"
-   type="range" min="0" max="1" step="0.01"
-   value="0.5" aria-label="Volumen">
+  <input class="volume-control" id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
  </div>
-
  <audio id="backgroundMusic" loop preload="none">
   <source src="Recursos%20Variados/Explorer.mp3" type="audio/mpeg">
-  Tu navegador no puede reproducir este audio.
  </audio>
 </div>
 
@@ -401,18 +261,15 @@ footer p{font-size:12px;line-height:1.7}
  </div>
  <div class="section-line"></div>
  <p class="intro">Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.</p>
-
  <div class="sea-grid">
   <div class="sea-card">
    <h3>🌊 PRIMER MAR</h3>
    <img src="Recursos%20Variados/Sea_1.png" alt="Mapa del Primer Mar">
   </div>
-
   <div class="sea-card">
    <h3>🌊 SEGUNDO MAR</h3>
    <img src="Recursos%20Variados/Sea_2.png" alt="Mapa del Segundo Mar">
   </div>
-
   <div class="sea-card">
    <h3>🌊 TERCER MAR</h3>
    <img src="Recursos%20Variados/Sea_3.png" alt="Mapa del Tercer Mar">
@@ -427,17 +284,14 @@ footer p{font-size:12px;line-height:1.7}
  </div>
  <div class="section-line"></div>
  <p class="intro">Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.</p>
-
  <div class="placeholder">
   <h3>⚔️ Jefes del Primer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
-
  <div class="placeholder">
   <h3>⚔️ Jefes del Segundo Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
-
  <div class="placeholder">
   <h3>⚔️ Jefes del Tercer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
@@ -451,42 +305,14 @@ footer p{font-size:12px;line-height:1.7}
  </div>
  <div class="section-line"></div>
  <p class="intro">Cada raza posee características y habilidades especiales.</p>
-
  <div class="grid">
-  <details class="card">
-   <summary><span>Humano</span></summary>
-   <div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Visón</span></summary>
-   <div class="info">Raza conocida por su velocidad y movilidad.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Hombre Pez</span></summary>
-   <div class="info">Raza relacionada con el agua y la resistencia.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Ángel</span></summary>
-   <div class="info">Raza con habilidades especiales relacionadas con el cielo.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Ghoul</span></summary>
-   <div class="info">Raza con habilidades especiales de combate y recuperación.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Cyborg</span></summary>
-   <div class="info">Raza con habilidades tecnológicas y energía.</div>
-  </details>
-
-  <details class="card">
-   <summary><span>Draco</span></summary>
-   <div class="info">Raza con habilidades especiales relacionadas con los dragones.</div>
-  </details>
+  <details class="card"><summary><span>Humano</span></summary><div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div></details>
+  <details class="card"><summary><span>Visón</span></summary><div class="info">Raza conocida por su velocidad y movilidad.</div></details>
+  <details class="card"><summary><span>Hombre Pez</span></summary><div class="info">Raza relacionada con el agua y la resistencia.</div></details>
+  <details class="card"><summary><span>Ángel</span></summary><div class="info">Raza con habilidades especiales relacionadas con el cielo.</div></details>
+  <details class="card"><summary><span>Ghoul</span></summary><div class="info">Raza con habilidades especiales de combate y recuperación.</div></details>
+  <details class="card"><summary><span>Cyborg</span></summary><div class="info">Raza con habilidades tecnológicas y energía.</div></details>
+  <details class="card"><summary><span>Draco</span></summary><div class="info">Raza con habilidades especiales relacionadas con los dragones.</div></details>
  </div>
 </section>
 
@@ -502,7 +328,7 @@ footer p{font-size:12px;line-height:1.7}
 </div>
 
 <script>
-/* CONFIGURACION DEL CAPTCHA */
+/* CONFIGURACION CAPTCHA */
 const SITE_KEY = "6LeISkkuAAAAALv44wHlSPfDOkdCKSrM2tu6kgee";
 const VERIFY_URL = "https://blox-fruits-verification.ivoy9346.workers.dev/";
 
@@ -515,96 +341,93 @@ const gateStatus = document.getElementById("gateStatus");
 const enterButton = document.getElementById("enterButton");
 
 function mostrarEstado(mensaje,tipo=""){
- gateStatus.textContent=mensaje;
- gateStatus.className="gate-status "+tipo;
+ gateStatus.textContent = mensaje;
+ gateStatus.className = "gate-status " + tipo;
 }
 
-/* GOOGLE RECAPTCHA V2: SE EJECUTA CUANDO GOOGLE TERMINA DE CARGAR */
+/* ESTA FUNCION LA LLAMA GOOGLE AL CARGAR */
 window.onRecaptchaLoad = function(){
  try{
-  if(typeof grecaptcha==="undefined"){
-   mostrarEstado("Google no está disponible. Recarga la página.","error");
-   return;
-  }
+  if(!window.grecaptcha || captchaWidget !== null) return;
 
-  captchaWidget = grecaptcha.render("captcha",{
+  captchaWidget = window.grecaptcha.render("captcha",{
    sitekey:SITE_KEY,
+   theme:"light",
    callback:function(token){
-    captchaToken=token;
-    enterButton.disabled=false;
+    captchaToken = token;
+    enterButton.disabled = false;
     mostrarEstado("Verificación completada. Ya puedes entrar.","success");
    },
    "expired-callback":function(){
-    captchaToken="";
-    enterButton.disabled=true;
+    captchaToken = "";
+    enterButton.disabled = true;
     mostrarEstado("La verificación expiró. Complétala otra vez.","error");
    },
    "error-callback":function(){
-    captchaToken="";
-    enterButton.disabled=true;
+    captchaToken = "";
+    enterButton.disabled = true;
     mostrarEstado("Google no pudo mostrar el CAPTCHA. Revisa tu conexión.","error");
    }
   });
 
   mostrarEstado("Completa la verificación de Google.");
  }catch(error){
-  console.error("Error al mostrar reCAPTCHA:",error);
-  mostrarEstado("No se pudo iniciar el CAPTCHA. Recarga la página.","error");
+  console.error("Error reCAPTCHA:",error);
+  mostrarEstado("Error al iniciar CAPTCHA: "+error.message,"error");
  }
 };
 
-/* SI LA API DE GOOGLE NO CARGA */
-function captchaNoDisponible(){
- if(captchaWidget===null){
-  mostrarEstado("No se pudo cargar Google reCAPTCHA. Comprueba tu conexión o inténtalo más tarde.","error");
+/* ERROR SI GOOGLE NO PUEDE CARGAR */
+window.addEventListener("error",function(event){
+ if(event.target && event.target.src &&
+    event.target.src.includes("recaptcha/api.js")){
+  mostrarEstado("No se pudo cargar Google CAPTCHA. Comprueba tu conexión.","error");
  }
-}
+},true);
 
-/* COMPROBAR CAPTCHA EN CLOUDFLARE */
+/* VALIDACION CON CLOUDFLARE */
 enterButton.addEventListener("click",async function(){
  if(!captchaToken){
   mostrarEstado("Primero completa el CAPTCHA.","error");
   return;
  }
 
- enterButton.disabled=true;
+ enterButton.disabled = true;
  mostrarEstado("Comprobando con Google...");
 
  try{
-  const response=await fetch(VERIFY_URL,{
+  const response = await fetch(VERIFY_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({token:captchaToken})
   });
 
-  if(!response.ok){
-   throw new Error("El servidor respondió con un error: "+response.status);
-  }
+  if(!response.ok) throw new Error("Error del servidor: "+response.status);
 
-  const result=await response.json();
+  const result = await response.json();
 
-  if(result.success===true){
+  if(result.success === true){
    mostrarEstado("¡Verificación correcta! Bienvenido, pirata.","success");
-   gate.style.display="none";
-   siteContent.hidden=false;
+   gate.style.display = "none";
+   siteContent.hidden = false;
   }else{
-   captchaToken="";
-   mostrarEstado("Google no pudo verificarte. Inténtalo de nuevo.","error");
-   grecaptcha.reset(captchaWidget);
+   captchaToken = "";
+   mostrarEstado("Google no pudo verificarte. Inténtalo otra vez.","error");
+   window.grecaptcha.reset(captchaWidget);
+   enterButton.disabled = true;
   }
-
  }catch(error){
-  console.error("Error de verificación:",error);
-  captchaToken="";
+  console.error(error);
+  captchaToken = "";
   mostrarEstado("No pudimos conectar con el servidor. Inténtalo otra vez.","error");
-
-  if(captchaWidget!==null && typeof grecaptcha!=="undefined"){
-   grecaptcha.reset(captchaWidget);
+  if(window.grecaptcha && captchaWidget !== null){
+   window.grecaptcha.reset(captchaWidget);
   }
+  enterButton.disabled = true;
  }
 });
 
-/* LISTAS DE FRUTAS */
+/* FRUTAS */
 const frutas = [
 ["Cohete","Rocket_Fruit.png"],
 ["Giro","Spin_Fruit.png"],
@@ -651,7 +474,7 @@ const frutas = [
 ["Dragón Este","Dragon_East.png"]
 ];
 
-/* LISTA DE ESPADAS */
+/* ESPADAS */
 const espadas = [
 ["Bisento","Bisento_Sword.png"],
 ["Buddy Sword","Buddy_Sword.png"],
@@ -696,25 +519,71 @@ const espadas = [
 ];
 
 /* GENERADOR DE TARJETAS */
-function crearTarjetas(datos,carpeta,contenedor,tipo){
- const grid=document.getElementById(contenedor);
+function crearTarjetas(datos,carpeta,contenedor){
+ const grid = document.getElementById(contenedor);
 
  datos.forEach(item=>{
-  const nombre=item[0];
-  const archivo=item[1];
+  const ficha = document.createElement("details");
+  ficha.className = "card";
 
-  const ficha=document.createElement("details");
-  ficha.className="card";
+  const resumen = document.createElement("summary");
+  const imagen = document.createElement("img");
+  imagen.src = carpeta+"/"+item[1];
+  imagen.alt = item[0];
+  imagen.loading = "lazy";
+  imagen.onerror = function(){this.style.display="none"};
 
-  const resumen=document.createElement("summary");
-  const imagen=document.createElement("img");
+  const texto = document.createElement("span");
+  texto.textContent = item[0];
 
-  imagen.src=carpeta+"/"+archivo;
-  imagen.alt=nombre;
-  imagen.loading="lazy";
-  imagen.onerror=function(){this.style.display="none"};
+  resumen.appendChild(imagen);
+  resumen.appendChild(texto);
+  ficha.appendChild(resumen);
 
-  const texto=document.createElement("span");
-  texto.textContent=nombre;
+  const info = document.createElement("div");
+  info.className = "info";
+  info.innerHTML = "<strong>"+item[0]+"</strong><br>Información próximamente.";
+  ficha.appendChild(info);
 
-  resumen.appendChild(
+  grid.appendChild(ficha);
+ });
+}
+
+crearTarjetas(frutas,"images","frutasGrid");
+crearTarjetas(espadas,"Swords","espadasGrid");
+
+/* BUSCADORES */
+function configurarBusqueda(inputId,gridId){
+ const input = document.getElementById(inputId);
+ const grid = document.getElementById(gridId);
+
+ input.addEventListener("input",function(){
+  const busqueda = this.value.toLowerCase().trim();
+
+  grid.querySelectorAll(".card").forEach(card=>{
+   const nombre = card.querySelector("summary").textContent.toLowerCase();
+   card.classList.toggle("hidden",!nombre.includes(busqueda));
+  });
+ });
+}
+
+configurarBusqueda("buscarFrutas","frutasGrid");
+configurarBusqueda("buscarEspadas","espadasGrid");
+
+/* MUSICA */
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+const volumeControl = document.getElementById("volumeControl");
+const musicPlayer = document.getElementById("musicPlayer");
+
+backgroundMusic.volume = Number(volumeControl.value);
+
+musicButton.addEventListener("click",async function(){
+ if(backgroundMusic.paused){
+  try{
+   await backgroundMusic.play();
+   musicButton.textContent = "Ⅱ";
+   musicStatus.textContent = "Reproduciendo";
+   musicPlayer.classList.add("music-playing");
+  }c
