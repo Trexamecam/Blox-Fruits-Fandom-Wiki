@@ -10,167 +10,374 @@
 <style>
 *{box-sizing:border-box}
 :root{
- --gold:#f5c75e;--gold2:#c58b27;
- --text:#f4f1e9;--muted:#a9b9c8;
+ --gold:#f5c75e;
+ --gold2:#c58b27;
+ --text:#f4f1e9;
+ --muted:#a9b9c8;
 }
 html{scroll-behavior:smooth}
 body{
- margin:0;color:var(--text);font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 50% 0%,#244663,transparent 48%),
+ margin:0;
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,#244663,transparent 48%),
  linear-gradient(180deg,#081522,#0b1725 45%,#080f19);
- min-height:100vh;overflow-x:hidden;
+ min-height:100vh;
+ overflow-x:hidden;
 }
 .gate{
- position:fixed;inset:0;z-index:1000;
- display:flex;align-items:center;justify-content:center;
- padding:20px;overflow-y:auto;
- background:radial-gradient(ellipse at 50% 0%,#244663,transparent 60%),
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ overflow-y:auto;
+ background:
+ radial-gradient(ellipse at 50% 0%,#244663,transparent 60%),
  linear-gradient(180deg,#081522,#0b1725);
 }
 .gate-box{
- width:100%;max-width:460px;padding:25px;text-align:center;
+ width:100%;
+ max-width:460px;
+ padding:25px;
+ text-align:center;
  background:linear-gradient(145deg,#1c3449,#101f30);
- border:1px solid var(--gold2);border-radius:18px;
+ border:1px solid var(--gold2);
+ border-radius:18px;
  box-shadow:0 15px 50px #0009;
 }
 .gate-banner{
- width:100%;max-height:160px;object-fit:cover;
- border-radius:10px;border:1px solid #66502b;
+ width:100%;
+ max-height:160px;
+ object-fit:cover;
+ border-radius:10px;
+ border:1px solid #66502b;
 }
-.gate-title{color:var(--gold);font-size:25px;margin:18px 0 10px}
-.gate-description{color:var(--muted);font-size:14px;line-height:1.6}
+.gate-title{
+ color:var(--gold);
+ font-size:25px;
+ margin:18px 0 10px;
+}
+.gate-description{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
 .captcha-container{
- display:flex;justify-content:center;align-items:center;
- margin:20px 0;min-height:80px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin:20px 0;
+ min-height:80px;
 }
-#captcha{min-height:78px;display:flex;justify-content:center}
+#captcha{
+ min-height:78px;
+ display:flex;
+ justify-content:center;
+}
 .gate-button{
- width:100%;padding:14px;border:0;border-radius:9px;
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
  background:linear-gradient(145deg,#f5c75e,#c58b27);
- color:#172333;font-size:15px;font-weight:bold;cursor:pointer;
+ color:#172333;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
 }
-.gate-button:disabled{opacity:.45;cursor:not-allowed}
-.gate-status{min-height:22px;margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
+.gate-button:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+.gate-status{
+ min-height:22px;
+ margin-top:14px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+}
 .gate-status.error{color:#ff8888}
 .gate-status.success{color:#8de3a3}
 #siteContent[hidden]{display:none!important}
+
 header{
- position:relative;padding:0;overflow:hidden;
- background:#081522;border-bottom:2px solid var(--gold2);
+ position:relative;
+ padding:0;
+ overflow:hidden;
+ background:#081522;
+ border-bottom:2px solid var(--gold2);
 }
-.banner{display:block;width:100%;height:auto;max-height:440px;object-fit:cover}
+.banner{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:440px;
+ object-fit:cover;
+}
 nav{
- display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
- padding:13px 8px;background:#081421f2;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:13px 8px;
+ background:#081421f2;
  border-bottom:1px solid #f5c75e59;
- position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+ position:sticky;
+ top:0;
+ z-index:20;
+ backdrop-filter:blur(12px);
 }
 nav a{
- color:#e8d7a7;text-decoration:none;padding:10px 13px;
- border:1px solid #c58b2780;border-radius:7px;
- font-size:13px;font-weight:bold;
+ color:#e8d7a7;
+ text-decoration:none;
+ padding:10px 13px;
+ border:1px solid #c58b2780;
+ border-radius:7px;
+ font-size:13px;
+ font-weight:bold;
 }
-nav a:hover{color:#111;background:var(--gold)}
-main{max-width:1250px;padding:15px;margin:auto}
-section{margin:42px 0 55px;scroll-margin-top:85px}
-.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+nav a:hover{
+ color:#111;
+ background:var(--gold);
+}
+main{
+ max-width:1250px;
+ padding:15px;
+ margin:auto;
+}
+section{
+ margin:42px 0 55px;
+ scroll-margin-top:85px;
+}
+.section-heading{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:12px;
+}
 .section-icon{
- width:46px;height:46px;display:grid;place-items:center;
- border:1px solid var(--gold2);border-radius:12px;
- background:linear-gradient(145deg,#263e51,#101e2d);font-size:23px;
+ width:46px;
+ height:46px;
+ display:grid;
+ place-items:center;
+ border:1px solid var(--gold2);
+ border-radius:12px;
+ background:linear-gradient(145deg,#263e51,#101e2d);
+ font-size:23px;
 }
-h2{color:var(--gold);font-size:25px;margin:0;letter-spacing:1px}
-.section-line{height:2px;background:linear-gradient(90deg,var(--gold2),transparent);margin:12px 0 18px}
-.intro{color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:18px}
+h2{
+ color:var(--gold);
+ font-size:25px;
+ margin:0;
+ letter-spacing:1px;
+}
+.section-line{
+ height:2px;
+ background:linear-gradient(90deg,var(--gold2),transparent);
+ margin:12px 0 18px;
+}
+.intro{
+ color:var(--muted);
+ line-height:1.6;
+ font-size:14px;
+ margin-bottom:18px;
+}
 .search-box{
- width:100%;padding:13px 15px;margin:0 0 18px;
- border:1px solid #476078;border-radius:10px;
- background:#0e1d2c;color:white;outline:none;font-size:14px;
+ width:100%;
+ padding:13px 15px;
+ margin:0 0 18px;
+ border:1px solid #476078;
+ border-radius:10px;
+ background:#0e1d2c;
+ color:white;
+ outline:none;
+ font-size:14px;
 }
 .search-box:focus{border-color:var(--gold)}
 .grid{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:14px;
 }
 .card{
  background:linear-gradient(145deg,#1c3449,#101f30);
- border:1px solid #344c61;border-radius:12px;overflow:hidden;
+ border:1px solid #344c61;
+ border-radius:12px;
+ overflow:hidden;
  box-shadow:0 5px 15px #0003;
 }
 .card:hover{border-color:var(--gold)}
 .card summary{
- cursor:pointer;list-style:none;text-align:center;padding:10px;
- color:#f5d98e;font-weight:bold;font-size:13px;
+ cursor:pointer;
+ list-style:none;
+ text-align:center;
+ padding:10px;
+ color:#f5d98e;
+ font-weight:bold;
+ font-size:13px;
 }
 .card summary::-webkit-details-marker{display:none}
 .card img{
- width:100%;height:125px;object-fit:contain;padding:10px;
+ width:100%;
+ height:125px;
+ object-fit:contain;
+ padding:10px;
  background:linear-gradient(180deg,#0e1c2b,#172b3d);
 }
-.card summary span{display:block;padding:8px 2px 4px}
+.card summary span{
+ display:block;
+ padding:8px 2px 4px;
+}
 .card[open]{border-color:var(--gold)}
 .info{
- padding:13px;border-top:1px solid #3d5265;color:#c6d2dc;
- font-size:13px;line-height:1.6;background:#050f1959;
+ padding:13px;
+ border-top:1px solid #3d5265;
+ color:#c6d2dc;
+ font-size:13px;
+ line-height:1.6;
+ background:#050f1959;
  overflow-wrap:anywhere;
 }
 .info strong{color:var(--gold)}
-.sea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sea-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:18px;
+}
 .sea-card{
  background:linear-gradient(145deg,#1d394f,#101e2e);
- border:1px solid var(--gold2);border-radius:14px;padding:15px;
- text-align:center;overflow:hidden;
+ border:1px solid var(--gold2);
+ border-radius:14px;
+ padding:15px;
+ text-align:center;
+ overflow:hidden;
 }
-.sea-card h3{color:var(--gold);letter-spacing:1px;margin:5px 0 14px}
+.sea-card h3{
+ color:var(--gold);
+ letter-spacing:1px;
+ margin:5px 0 14px;
+}
 .sea-card img{
- width:100%;height:auto;max-height:350px;object-fit:contain;
- border-radius:8px;background:#091725;border:1px solid #344c61;
+ width:100%;
+ height:auto;
+ max-height:350px;
+ object-fit:contain;
+ border-radius:8px;
+ background:#091725;
+ border:1px solid #344c61;
 }
 .placeholder{
  background:linear-gradient(145deg,#1b3449,#101e2d);
- border:1px solid #344c61;border-left:3px solid var(--gold2);
- border-radius:10px;padding:18px;margin:14px 0;color:#c6d2dc;line-height:1.6;
+ border:1px solid #344c61;
+ border-left:3px solid var(--gold2);
+ border-radius:10px;
+ padding:18px;
+ margin:14px 0;
+ color:#c6d2dc;
+ line-height:1.6;
 }
 .placeholder h3{color:var(--gold)}
 footer{
- margin-top:60px;padding:35px 15px;text-align:center;
+ margin-top:60px;
+ padding:35px 15px;
+ text-align:center;
  background:linear-gradient(180deg,#101f30,#07111c);
- border-top:2px solid var(--gold2);color:#9fb0bf;
+ border-top:2px solid var(--gold2);
+ color:#9fb0bf;
 }
-.footer-logo{font-size:30px;margin-bottom:8px}
-footer strong{color:var(--gold);letter-spacing:2px}
-footer p{font-size:12px;line-height:1.7}
+.footer-logo{
+ font-size:30px;
+ margin-bottom:8px;
+}
+footer strong{
+ color:var(--gold);
+ letter-spacing:2px;
+}
+footer p{
+ font-size:12px;
+ line-height:1.7;
+}
 .hidden{display:none!important}
+
 .music-player{
- position:fixed;right:18px;bottom:18px;z-index:100;
- display:flex;align-items:center;gap:10px;padding:10px 13px;
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px 13px;
  background:linear-gradient(145deg,#1d394f,#091725);
- border:1px solid var(--gold2);border-radius:16px;
+ border:1px solid var(--gold2);
+ border-radius:16px;
  box-shadow:0 5px 25px #0009;
 }
 .music-button{
- width:43px;height:43px;border:1px solid var(--gold);
- border-radius:50%;background:linear-gradient(145deg,#f5c75e,#c58b27);
- color:#172333;font-size:19px;cursor:pointer;font-weight:bold;
+ width:43px;
+ height:43px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ background:linear-gradient(145deg,#f5c75e,#c58b27);
+ color:#172333;
+ font-size:19px;
+ cursor:pointer;
+ font-weight:bold;
 }
-.music-details{display:flex;flex-direction:column;gap:5px;min-width:105px}
-.music-title{color:var(--gold);font-size:12px;font-weight:bold}
-.music-status{color:#a9b9c8;font-size:10px}
-.volume-control{width:75px;accent-color:var(--gold)}
-.music-playing{animation:musicGlow 1.8s infinite alternate}
+.music-details{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ min-width:105px;
+}
+.music-title{
+ color:var(--gold);
+ font-size:12px;
+ font-weight:bold;
+}
+.music-status{
+ color:#a9b9c8;
+ font-size:10px;
+}
+.volume-control{
+ width:75px;
+ accent-color:var(--gold);
+}
+.music-playing{
+ animation:musicGlow 1.8s infinite alternate;
+}
 @keyframes musicGlow{
  from{box-shadow:0 0 5px #f5c75e33}
  to{box-shadow:0 0 17px #f5c75ea6}
 }
 @media(max-width:500px){
  nav{gap:6px}
- nav a{padding:8px 9px;font-size:12px}
+ nav a{
+  padding:8px 9px;
+  font-size:12px;
+ }
  main{padding:12px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
  .card img{height:115px}
  h2{font-size:22px}
  .banner{max-height:300px}
- .music-player{right:10px;bottom:10px;gap:7px;padding:8px}
- .music-button{width:40px;height:40px}
+ .music-player{
+  right:10px;
+  bottom:10px;
+  gap:7px;
+  padding:8px;
+ }
+ .music-button{
+  width:40px;
+  height:40px;
+ }
  .music-details{min-width:90px}
  .volume-control{width:58px}
  .gate-box{padding:20px}
@@ -178,21 +385,15 @@ footer p{font-size:12px;line-height:1.7}
 </style>
 </head>
 
-<script
-  src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit&hl=es-419"
-  async
-  defer>
-</script>
-</body>
-</html>
-
 <body>
 
 <!-- PANTALLA DE VERIFICACION -->
 <div class="gate" id="gate">
  <div class="gate-box">
   <img class="gate-banner" src="Recursos%20Variados/banner1.png" alt="Blox Fruits Wiki">
+
   <h1 class="gate-title">🏴‍☠️ BLOX FRUITS WIKI</h1>
+
   <p class="gate-description">
    ¡Bienvenido, pirata!<br>
    Completa la verificación para entrar a nuestra enciclopedia.
@@ -205,6 +406,7 @@ footer p{font-size:12px;line-height:1.7}
   <button class="gate-button" id="enterButton" disabled>
    ENTRAR A LA WIKI
   </button>
+
   <div class="gate-status" id="gateStatus">
    Cargando verificación de Google...
   </div>
@@ -226,13 +428,25 @@ footer p{font-size:12px;line-height:1.7}
  <a href="#razas">🧬 Razas</a>
 </nav>
 
+<!-- REPRODUCTOR -->
 <div class="music-player" id="musicPlayer">
  <button class="music-button" id="musicButton" aria-label="Reproducir música">▶</button>
+
  <div class="music-details">
   <span class="music-title">🎵 EXPLORER</span>
   <span class="music-status" id="musicStatus">Música pausada</span>
-  <input class="volume-control" id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
+
+  <input
+   class="volume-control"
+   id="volumeControl"
+   type="range"
+   min="0"
+   max="1"
+   step="0.01"
+   value="0.5"
+   aria-label="Volumen">
  </div>
+
  <audio id="backgroundMusic" loop preload="none">
   <source src="Recursos%20Variados/Explorer.mp3" type="audio/mpeg">
  </audio>
@@ -240,87 +454,154 @@ footer p{font-size:12px;line-height:1.7}
 
 <main>
 
+<!-- FRUTAS -->
 <section id="frutas">
  <div class="section-heading">
   <div class="section-icon">🍈</div>
   <h2>FRUTAS DEL DIABLO</h2>
  </div>
+
  <div class="section-line"></div>
- <p class="intro">Descubre los poderes que esconden las frutas. Selecciona una para consultar su ficha.</p>
+
+ <p class="intro">
+  Descubre los poderes que esconden las frutas. Selecciona una para consultar su ficha.
+ </p>
+
  <input class="search-box" id="buscarFrutas" placeholder="🔎 Buscar una fruta...">
+
  <div class="grid" id="frutasGrid"></div>
 </section>
 
+<!-- ESPADAS -->
 <section id="espadas">
  <div class="section-heading">
   <div class="section-icon">⚔️</div>
   <h2>ARSENAL DE ESPADAS</h2>
  </div>
+
  <div class="section-line"></div>
- <p class="intro">Armas legendarias, espadas poderosas y tesoros de grandes guerreros.</p>
+
+ <p class="intro">
+  Armas legendarias, espadas poderosas y tesoros de grandes guerreros.
+ </p>
+
  <input class="search-box" id="buscarEspadas" placeholder="🔎 Buscar una espada...">
+
  <div class="grid" id="espadasGrid"></div>
 </section>
 
+<!-- MAPAS -->
 <section id="islas">
  <div class="section-heading">
   <div class="section-icon">🏝️</div>
   <h2>MAPAS Y MARES</h2>
  </div>
+
  <div class="section-line"></div>
- <p class="intro">Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.</p>
+
+ <p class="intro">
+  Tres grandes mares esperan por ti. Explora sus territorios y descubre sus secretos.
+ </p>
+
  <div class="sea-grid">
+
   <div class="sea-card">
    <h3>🌊 PRIMER MAR</h3>
    <img src="Recursos%20Variados/Sea_1.png" alt="Mapa del Primer Mar">
   </div>
+
   <div class="sea-card">
    <h3>🌊 SEGUNDO MAR</h3>
    <img src="Recursos%20Variados/Sea_2.png" alt="Mapa del Segundo Mar">
   </div>
+
   <div class="sea-card">
    <h3>🌊 TERCER MAR</h3>
    <img src="Recursos%20Variados/Sea_3.png" alt="Mapa del Tercer Mar">
   </div>
+
  </div>
 </section>
 
+<!-- JEFES -->
 <section id="jefes">
  <div class="section-heading">
   <div class="section-icon">👹</div>
   <h2>JEFES Y ENEMIGOS</h2>
  </div>
+
  <div class="section-line"></div>
- <p class="intro">Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.</p>
+
+ <p class="intro">
+  Enemigos temibles que protegen tesoros y ponen a prueba tu fuerza.
+ </p>
+
  <div class="placeholder">
   <h3>⚔️ Jefes del Primer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
+
  <div class="placeholder">
   <h3>⚔️ Jefes del Segundo Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
+
  <div class="placeholder">
   <h3>⚔️ Jefes del Tercer Mar</h3>
   <p>Próximamente: fichas de jefes, ubicaciones y recompensas.</p>
  </div>
 </section>
 
+<!-- RAZAS -->
 <section id="razas">
  <div class="section-heading">
   <div class="section-icon">🧬</div>
   <h2>RAZAS</h2>
  </div>
+
  <div class="section-line"></div>
- <p class="intro">Cada raza posee características y habilidades especiales.</p>
+
+ <p class="intro">
+  Cada raza posee características y habilidades especiales.
+ </p>
+
  <div class="grid">
-  <details class="card"><summary><span>Humano</span></summary><div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div></details>
-  <details class="card"><summary><span>Visón</span></summary><div class="info">Raza conocida por su velocidad y movilidad.</div></details>
-  <details class="card"><summary><span>Hombre Pez</span></summary><div class="info">Raza relacionada con el agua y la resistencia.</div></details>
-  <details class="card"><summary><span>Ángel</span></summary><div class="info">Raza con habilidades especiales relacionadas con el cielo.</div></details>
-  <details class="card"><summary><span>Ghoul</span></summary><div class="info">Raza con habilidades especiales de combate y recuperación.</div></details>
-  <details class="card"><summary><span>Cyborg</span></summary><div class="info">Raza con habilidades tecnológicas y energía.</div></details>
-  <details class="card"><summary><span>Draco</span></summary><div class="info">Raza con habilidades especiales relacionadas con los dragones.</div></details>
+
+  <details class="card">
+   <summary><span>Humano</span></summary>
+   <div class="info">Raza humana. Puede desarrollar habilidades especiales mediante sus mejoras.</div>
+  </details>
+
+  <details class="card">
+   <summary><span>Visón</span></summary>
+   <div class="info">Raza conocida por su velocidad y movilidad.</div>
+  </details>
+
+  <details class="card">
+   <summary><span>Hombre Pez</span></summary>
+   <div class="info">Raza relacionada con el agua y la resistencia.</div>
+  </details>
+
+  <details class="card">
+   <summary><span>Ángel</span></summary>
+   <div class="info">Raza con habilidades especiales relacionadas con el cielo.</div>
+  </details>
+
+  <details class="card">
+   <summary><span>Ghoul</span></summary>
+   <div class="info">Raza con habilidades especiales de combate y recuperación.</div>
+  </details>
+
+  <details class="card">
+   <summary><span>Cyborg</span></summary>
+   <div class="info">Raza con habilidades tecnológicas y energía.</div>
+  </details>
+
+  <details class="card">
+   <summary><span>Draco</span></summary>
+   <div class="info">Raza con habilidades especiales relacionadas con los dragones.</div>
+  </details>
+
  </div>
 </section>
 
@@ -336,7 +617,10 @@ footer p{font-size:12px;line-height:1.7}
 </div>
 
 <script>
-/* CONFIGURACION CAPTCHA */
+/* =================================
+   CONFIGURACION DEL CAPTCHA
+================================= */
+
 const SITE_KEY = "6LeISkkuAAAAALv44wHlSPfDOkdCKSrM2tu6kgee";
 const VERIFY_URL = "https://blox-fruits-verification.ivoy9346.workers.dev/";
 
@@ -353,24 +637,34 @@ function mostrarEstado(mensaje,tipo=""){
  gateStatus.className = "gate-status " + tipo;
 }
 
-/* ESTA FUNCION LA LLAMA GOOGLE AL CARGAR */
+/* GOOGLE LLAMA ESTA FUNCION CUANDO CARGA */
 window.onRecaptchaLoad = function(){
+
  try{
-  if(!window.grecaptcha || captchaWidget !== null) return;
+
+  if(!window.grecaptcha){
+   mostrarEstado("Google cargó, pero reCAPTCHA no está disponible.","error");
+   return;
+  }
+
+  if(captchaWidget !== null) return;
 
   captchaWidget = window.grecaptcha.render("captcha",{
    sitekey:SITE_KEY,
    theme:"light",
+
    callback:function(token){
     captchaToken = token;
     enterButton.disabled = false;
     mostrarEstado("Verificación completada. Ya puedes entrar.","success");
    },
+
    "expired-callback":function(){
     captchaToken = "";
     enterButton.disabled = true;
     mostrarEstado("La verificación expiró. Complétala otra vez.","error");
    },
+
    "error-callback":function(){
     captchaToken = "";
     enterButton.disabled = true;
@@ -379,22 +673,44 @@ window.onRecaptchaLoad = function(){
   });
 
   mostrarEstado("Completa la verificación de Google.");
+
  }catch(error){
+
   console.error("Error reCAPTCHA:",error);
-  mostrarEstado("Error al iniciar CAPTCHA: "+error.message,"error");
+
+  mostrarEstado(
+   "Error al iniciar CAPTCHA: "+error.message,
+   "error"
+  );
+
  }
+
 };
 
-/* ERROR SI GOOGLE NO PUEDE CARGAR */
+/* DETECTAR ERRORES DE CARGA */
 window.addEventListener("error",function(event){
- if(event.target && event.target.src &&
-    event.target.src.includes("recaptcha/api.js")){
-  mostrarEstado("No se pudo cargar Google CAPTCHA. Comprueba tu conexión.","error");
+
+ if(
+  event.target &&
+  event.target.src &&
+  event.target.src.includes("recaptcha")
+ ){
+
+  mostrarEstado(
+   "No se pudo cargar Google CAPTCHA. Comprueba tu conexión o configuración.",
+   "error"
+  );
+
  }
+
 },true);
 
-/* VALIDACION CON CLOUDFLARE */
+/* =================================
+   VALIDACION CON CLOUDFLARE
+================================= */
+
 enterButton.addEventListener("click",async function(){
+
  if(!captchaToken){
   mostrarEstado("Primero completa el CAPTCHA.","error");
   return;
@@ -404,38 +720,72 @@ enterButton.addEventListener("click",async function(){
  mostrarEstado("Comprobando con Google...");
 
  try{
+
   const response = await fetch(VERIFY_URL,{
    method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({token:captchaToken})
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    token:captchaToken
+   })
   });
 
-  if(!response.ok) throw new Error("Error del servidor: "+response.status);
+  if(!response.ok){
+   throw new Error("Error del servidor: "+response.status);
+  }
 
   const result = await response.json();
 
   if(result.success === true){
-   mostrarEstado("¡Verificación correcta! Bienvenido, pirata.","success");
+
+   mostrarEstado(
+    "¡Verificación correcta! Bienvenido, pirata.",
+    "success"
+   );
+
    gate.style.display = "none";
    siteContent.hidden = false;
+
   }else{
+
    captchaToken = "";
-   mostrarEstado("Google no pudo verificarte. Inténtalo otra vez.","error");
+
+   mostrarEstado(
+    "Google no pudo verificarte. Inténtalo otra vez.",
+    "error"
+   );
+
    window.grecaptcha.reset(captchaWidget);
    enterButton.disabled = true;
+
   }
+
  }catch(error){
+
   console.error(error);
+
   captchaToken = "";
-  mostrarEstado("No pudimos conectar con el servidor. Inténtalo otra vez.","error");
+
+  mostrarEstado(
+   "No pudimos conectar con el servidor. Inténtalo otra vez.",
+   "error"
+  );
+
   if(window.grecaptcha && captchaWidget !== null){
    window.grecaptcha.reset(captchaWidget);
   }
+
   enterButton.disabled = true;
+
  }
+
 });
 
-/* FRUTAS */
+/* =================================
+   LISTA DE FRUTAS
+================================= */
+
 const frutas = [
 ["Cohete","Rocket_Fruit.png"],
 ["Giro","Spin_Fruit.png"],
@@ -482,7 +832,10 @@ const frutas = [
 ["Dragón Este","Dragon_East.png"]
 ];
 
-/* ESPADAS */
+/* =================================
+   LISTA DE ESPADAS
+================================= */
+
 const espadas = [
 ["Bisento","Bisento_Sword.png"],
 ["Buddy Sword","Buddy_Sword.png"],
@@ -526,72 +879,42 @@ const espadas = [
 ["Yama","Yama_Sword.png"]
 ];
 
-/* GENERADOR DE TARJETAS */
+/* =================================
+   GENERADOR DE TARJETAS
+================================= */
+
 function crearTarjetas(datos,carpeta,contenedor){
+
  const grid = document.getElementById(contenedor);
 
  datos.forEach(item=>{
+
   const ficha = document.createElement("details");
   ficha.className = "card";
 
   const resumen = document.createElement("summary");
+
   const imagen = document.createElement("img");
   imagen.src = carpeta+"/"+item[1];
   imagen.alt = item[0];
   imagen.loading = "lazy";
-  imagen.onerror = function(){this.style.display="none"};
+
+  imagen.onerror = function(){
+   this.style.display = "none";
+  };
 
   const texto = document.createElement("span");
   texto.textContent = item[0];
 
   resumen.appendChild(imagen);
   resumen.appendChild(texto);
+
   ficha.appendChild(resumen);
 
   const info = document.createElement("div");
   info.className = "info";
-  info.innerHTML = "<strong>"+item[0]+"</strong><br>Información próximamente.";
-  ficha.appendChild(info);
 
-  grid.appendChild(ficha);
- });
-}
+  const nombre = document.createElement("strong");
+  nombre.textContent = item[0];
 
-crearTarjetas(frutas,"images","frutasGrid");
-crearTarjetas(espadas,"Swords","espadasGrid");
-
-/* BUSCADORES */
-function configurarBusqueda(inputId,gridId){
- const input = document.getElementById(inputId);
- const grid = document.getElementById(gridId);
-
- input.addEventListener("input",function(){
-  const busqueda = this.value.toLowerCase().trim();
-
-  grid.querySelectorAll(".card").forEach(card=>{
-   const nombre = card.querySelector("summary").textContent.toLowerCase();
-   card.classList.toggle("hidden",!nombre.includes(busqueda));
-  });
- });
-}
-
-configurarBusqueda("buscarFrutas","frutasGrid");
-configurarBusqueda("buscarEspadas","espadasGrid");
-
-/* MUSICA */
-const backgroundMusic = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
-const musicStatus = document.getElementById("musicStatus");
-const volumeControl = document.getElementById("volumeControl");
-const musicPlayer = document.getElementById("musicPlayer");
-
-backgroundMusic.volume = Number(volumeControl.value);
-
-musicButton.addEventListener("click",async function(){
- if(backgroundMusic.paused){
-  try{
-   await backgroundMusic.play();
-   musicButton.textContent = "Ⅱ";
-   musicStatus.textContent = "Reproduciendo";
-   musicPlayer.classList.add("music-playing");
-  }c
+  const descripcion = document.creat
